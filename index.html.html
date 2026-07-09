@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITEM Quality System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --navy-dark:#111111;
+  --navy-mid:#6E2828;
+  --blue-accent:#E5383B;
+  --blue-accent-dark:#BA181B;
+  --ice-soft:#FCEAE8;
+  --white:#FFFFFF;
+  --gray-text:#444444;
+  --gray-light:#888888;
+  --success:#2F9E6B;
+  --success-bg:#E6F5EC;
+  --warning:#D98430;
+  --warning-bg:#FBEEDC;
+  --danger:#C0392B;
+  --danger-bg:#FBE0DD;
+  --border:#F0C4C6;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--ice-soft);
+  color:var(--navy-dark);
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+#app{min-height:100vh;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,select,textarea{font-family:inherit;font-size:14px;}
+a{color:inherit;text-decoration:none;}
+
+/* ---------- LOGIN ---------- */
+.login-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:#F5F5F5;padding:24px;
+}
+.login-card{
+  background:#fff;width:100%;max-width:400px;border-radius:16px;
+  padding:40px 36px;box-shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.login-logo .sq{
+  width:38px;height:38px;border-radius:9px;background:var(--blue-accent);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:17px;flex-shrink:0;
+}
+.login-logo .login-title{font-weight:900;font-size:16px;color:#111;letter-spacing:0.2px;}
+.login-sub{font-size:12.5px;color:#888;margin-bottom:28px;line-height:1.5;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:700;color:#333;margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;border:1.5px solid #E8E8E8;border-radius:8px;
+  background:#FAFAFA;color:#111;outline:none;transition:border-color .15s;font-size:13.5px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-accent);background:#fff;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.role-opt{
+  border:1.5px solid #E8E8E8;border-radius:8px;padding:10px 8px;
+  text-align:center;font-size:12px;font-weight:600;color:#666;
+  cursor:pointer;background:#FAFAFA;transition:all .12s;
+}
+.role-opt:hover{border-color:var(--blue-accent);color:var(--blue-accent);}
+.role-opt.active{border-color:var(--blue-accent);background:#FFF0F0;color:var(--blue-accent);font-weight:700;}
+.login-divider{border:none;border-top:1px solid #F0F0F0;margin:20px 0;}
+.login-foot{text-align:center;font-size:12px;color:#999;}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:8px;font-weight:600;font-size:13.5px;transition:transform .08s, box-shadow .15s;cursor:pointer;
+}
+.btn-primary{background:var(--blue-accent);color:#fff;box-shadow:0 8px 18px -8px rgba(229,56,59,0.45);}
+.btn-primary:hover{background:var(--blue-accent-dark);}
+.btn-primary:active{transform:scale(0.98);}
+.btn-block{width:100%;}
+.btn-ghost{background:transparent;color:#111;border:1.5px solid #E0E0E0;}
+.btn-ghost:hover{border-color:var(--blue-accent);color:var(--blue-accent);}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:6px;}
+.btn-danger-outline{background:transparent;border:1.5px solid var(--danger);color:var(--danger);}
+
+/* ---------- LAYOUT ---------- */
+.layout{display:flex;min-height:100vh;}
+.sidebar{
+  width:240px;background:var(--navy-dark);color:#fff;flex-shrink:0;
+  display:flex;flex-direction:column;padding:22px 16px;position:sticky;top:0;height:100vh;
+}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:18px;}
+.sb-logo .sq{width:30px;height:30px;border-radius:7px;background:var(--blue-accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
+.sb-logo .name{font-weight:800;font-size:14.5px;line-height:1.2;}
+.sb-logo .name small{display:block;font-weight:500;font-size:10px;color:rgba(255,255,255,0.65);letter-spacing:0.5px;}
+.sb-nav{flex:1;display:flex;flex-direction:column;gap:2px;}
+.sb-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,0.75);
+  font-size:13.5px;font-weight:500;transition:background .12s,color .12s;
+}
+.sb-item .ic{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:#fff;}
+.sb-item.active{background:var(--blue-accent);color:#fff;}
+.sb-foot{border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-top:10px;}
+.sb-role{font-size:11.5px;color:rgba(255,255,255,0.65);padding:0 12px 8px;}
+.sb-role b{color:#fff;display:block;font-size:13px;margin-bottom:1px;}
+.main{flex:1;min-width:0;}
+.topbar{
+  background:#fff;border-bottom:1px solid var(--border);padding:16px 28px;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;
+}
+.topbar h1{font-size:18px;font-weight:800;color:var(--navy-dark);}
+.topbar .sub{font-size:12.5px;color:var(--gray-text);margin-top:1px;}
+.content{padding:26px 28px 60px;}
+
+/* ---------- KPI / CARDS ---------- */
+.kpi-section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--blue-accent);margin-bottom:10px;padding-left:2px;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px;}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden;}
+.kpi-card .kpi-icon{font-size:18px;margin-bottom:6px;color:var(--blue-accent);opacity:0.7;}
+.kpi-card .label{font-size:11px;color:var(--gray-text);font-weight:700;letter-spacing:0.3px;margin-bottom:6px;text-transform:uppercase;}
+.kpi-card .value{font-size:30px;font-weight:800;color:#111;}
+.kpi-card .bar{position:absolute;bottom:0;left:0;height:3px;width:100%;}
+.kpi-card.c1 .bar{background:var(--blue-accent);}
+.kpi-card.c2 .bar{background:var(--success);}
+.kpi-card.c3 .bar{background:var(--warning);}
+.kpi-card.c4 .bar{background:#111;}
+
+/* mini KPI row */
+.kpi-card-mini{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.kpi-mini-label{font-size:11px;color:var(--gray-text);font-weight:600;}
+.kpi-mini-val{font-size:16px;font-weight:800;color:#111;}
+
+.panel-row{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:22px;}
+.panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 22px;}
+.panel h3{font-size:14px;font-weight:700;color:var(--navy-dark);margin-bottom:16px;}
+
+/* chart bars */
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px;}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;}
+.bars .col .stack{width:100%;display:flex;flex-direction:column;justify-content:flex-end;height:100%;}
+.bars .col .seg{width:100%;border-radius:4px 4px 0 0;background:var(--blue-accent);}
+.bars .col .lbl{font-size:11px;color:var(--gray-text);font-weight:600;}
+.hbar-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.hbar-row .name{width:90px;font-size:12.5px;font-weight:600;color:var(--navy-dark);flex-shrink:0;}
+.hbar-row .track{flex:1;height:10px;background:var(--ice-soft);border-radius:6px;overflow:hidden;}
+.hbar-row .fill{height:100%;border-radius:6px;background:var(--blue-accent);}
+.hbar-row .pct{width:38px;text-align:right;font-size:12px;font-weight:700;color:var(--navy-dark);flex-shrink:0;}
+
+/* ---------- TABLE / TOOLBAR ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.filters{display:flex;gap:10px;flex-wrap:wrap;}
+.filters input,.filters select{padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;background:#fff;min-width:140px;}
+.card-table{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:0.4px;color:var(--gray-text);
+   background:#FDEAEB;padding:12px 16px;font-weight:700;border-bottom:1px solid var(--border);}
+td{padding:13px 16px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--navy-dark);}
+tbody tr{transition:background .1s;cursor:pointer;}
+tbody tr:hover{background:var(--ice-soft);}
+tbody tr:last-child td{border-bottom:none;}
+.empty-row td{text-align:center;color:var(--gray-light);padding:36px 0;font-size:13px;}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:0.2px;}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+.b-ouverte{background:var(--danger-bg);color:var(--danger);}
+.b-traitement{background:var(--warning-bg);color:var(--warning);}
+.b-fermee{background:var(--success-bg);color:var(--success);}
+.b-retard{background:var(--danger-bg);color:var(--danger);}
+.b-encours{background:var(--warning-bg);color:var(--warning);}
+.b-termine{background:var(--success-bg);color:var(--success);}
+.grav{font-weight:700;font-size:12px;}
+.grav-faible{color:var(--success);}
+.grav-moyenne{color:var(--warning);}
+.grav-critique{color:var(--danger);}
+
+/* ---------- FORMS ---------- */
+.form-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:26px;max-width:780px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-grid .full{grid-column:1/-1;}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-opt{border:1.5px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--gray-text);transition:all .12s;}
+.radio-opt.sel{border-color:var(--blue-accent);background:var(--ice-soft);color:var(--blue-accent-dark);}
+textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:#FFFFFF;outline:none;resize:vertical;min-height:80px;}
+textarea:focus{border-color:var(--blue-accent);background:#fff;}
+.form-actions{display:flex;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);}
+.section-title{font-size:13.5px;font-weight:700;color:var(--navy-dark);margin:24px 0 14px;display:flex;align-items:center;gap:8px;}
+.section-title .dot{width:6px;height:6px;border-radius:50%;background:var(--blue-accent);}
+
+/* ---------- DETAIL ---------- */
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.detail-head .meta{font-size:12.5px;color:var(--gray-text);margin-top:4px;}
+.detail-head h2{font-size:19px;font-weight:800;color:var(--navy-dark);}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--border);margin-bottom:20px;}
+.tab{padding:10px 16px;font-size:13px;font-weight:600;color:var(--gray-text);border-bottom:2px solid transparent;margin-bottom:-1.5px;}
+.tab.active{color:var(--blue-accent-dark);border-color:var(--blue-accent);}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.info-item .k{font-size:11px;color:var(--gray-text);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;}
+.info-item .v{font-size:14px;color:var(--navy-dark);font-weight:600;}
+.pourquoi-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;}
+.pourquoi-row .n{width:26px;height:26px;border-radius:50%;background:var(--ice-soft);color:var(--blue-accent-dark);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.pourquoi-row input{flex:1;}
+.icon-btn{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--gray-text);flex-shrink:0;}
+.icon-btn:hover{background:var(--ice-soft);color:var(--danger);}
+
+.toast{
+  position:fixed;bottom:24px;right:24px;background:var(--navy-dark);color:#fff;padding:13px 20px;
+  border-radius:9px;font-size:13.5px;font-weight:600;box-shadow:0 12px 24px -8px rgba(0,0,0,0.35);
+  display:flex;align-items:center;gap:10px;z-index:50;opacity:0;transform:translateY(8px);transition:all .25s;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast .dot{width:8px;height:8px;border-radius:50%;background:var(--success);}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--gray-light);}
+.empty-state .ic{font-size:34px;margin-bottom:10px;}
+.empty-state p{font-size:13.5px;}
+
+.hint{font-size:11.5px;color:var(--gray-light);margin-top:5px;}
+.req{color:var(--danger);}
+
+@media (max-width:980px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .panel-row{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr 1fr;}
+  .sidebar{width:72px;padding:18px 10px;}
+  .sb-item span.lbl{display:none;}
+  .sb-logo .name,.sb-role{display:none;}
+}
+
+/* ========== RAPPORT 8D ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;}
+.modal-8d{background:#fff;border-radius:14px;width:100%;max-width:860px;box-shadow:0 24px 60px rgba(0,0,0,0.25);overflow:hidden;}
+.modal-8d-header{background:var(--navy-dark);color:#fff;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;}
+.modal-8d-header h2{font-size:17px;font-weight:700;margin:0;}
+.modal-8d-header .sub{font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px;}
+.modal-8d-body{padding:24px 28px;}
+.d8-section{border:1.5px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.d8-head{background:var(--navy-dark);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;}
+.d8-badge{background:rgba(255,255,255,0.18);border-radius:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+.d8-head .d8-title{font-size:13.5px;font-weight:700;}
+.d8-head .d8-sub{font-size:11px;color:rgba(255,255,255,0.65);margin-top:1px;}
+.d8-body{padding:14px 16px;background:#fff;}
+.d8-field{margin-bottom:10px;}
+.d8-field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:var(--gray-text);margin-bottom:5px;}
+.d8-field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;background:#FFFFFF;font-size:13px;resize:vertical;min-height:60px;outline:none;font-family:inherit;}
+.d8-field textarea:focus{border-color:var(--blue-accent);}
+.d8-field input[type=text]{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;background:#FFFFFF;font-size:13px;outline:none;font-family:inherit;}
+.d8-field input:focus{border-color:var(--blue-accent);}
+.d8-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.d8-actions{display:flex;gap:10px;padding:0 28px 24px;justify-content:flex-end;}
+.d8-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.d8-status.open{background:#FBEAEA;color:#C0392B;}
+.d8-status.closed{background:var(--success-bg);color:var(--success);}
+
+/* ========== IMPRESSION 8D ========== */
+@media print{
+  body > *:not(#print-8d-root){display:none !important;}
+  #print-8d-root{display:block !important;}
+  .print-8d{font-family:'Arial',sans-serif;color:#111;padding:20mm;margin:0;}
+  .print-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #C1121F;padding-bottom:12px;margin-bottom:18px;}
+  .print-header .logo-zone h1{font-size:20px;color:#C1121F;margin:0;font-weight:900;letter-spacing:1px;}
+  .print-header .logo-zone p{font-size:11px;color:#666;margin:4px 0 0;}
+  .print-header .meta{text-align:right;font-size:11px;color:#333;line-height:1.8;}
+  .print-d{margin-bottom:14px;page-break-inside:avoid;}
+  .print-d-head{background:#C1121F;color:#fff;padding:7px 14px;font-size:12px;font-weight:700;border-radius:5px 5px 0 0;display:flex;gap:10px;}
+  .print-d-badge{background:rgba(255,255,255,0.25);border-radius:4px;padding:0 7px;font-size:13px;}
+  .print-d-body{border:1.5px solid #e0e0e0;border-top:none;border-radius:0 0 5px 5px;padding:10px 14px;font-size:12px;color:#222;white-space:pre-wrap;min-height:30px;}
+  .print-d-row{display:flex;gap:20px;}
+  .print-d-row .print-d-col{flex:1;}
+  .print-footer{margin-top:24px;border-top:1px solid #ddd;padding-top:10px;font-size:10px;color:#888;display:flex;justify-content:space-between;}
+  @page{margin:15mm;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print-8d-root" style="display:none;"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-storage-compat.js"></script>
+
+<script>
+/* =========================================================
+   CONFIGURATION FIREBASE — projet qualite-item-tunisia
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyASODfD5YUSaZnrMCew3yFp2Tg_dMKWdFg",
+  authDomain: "qualite-item.firebaseapp.com",
+  projectId: "qualite-item",
+  storageBucket: "qualite-item.firebasestorage.app",
+  messagingSenderId: "599344458747",
+  appId: "1:599344458747:web:e0bde8186baf0d73cc395e",
+  measurementId: "G-99D3XS9J41"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+</script>
+
+<script>
+/* =========================================================
+   ITEM QUALITY SYSTEM — Digitalisation MQ-ER-16 / MQ-ER-18
+   Application de gestion des non-conformités, réclamations
+   clients et actions correctives — conforme ISO 9001
+   ========================================================= */
+
+const STORAGE_KEY = 'item-quality-data';
+const ROLES = ['Opérateur','Responsable Qualité','Chef de Service','Administrateur'];
+const DEPARTEMENTS = ['Production','Montage','Réception','Achat','SAV','Qualité'];
+const NC_TYPES = ['Production','Fournisseur','Client','Système qualité'];
+
+/* ---------------- DROITS D'ACCES PAR ROLE ----------------
+   Chaque role ne voit QUE les vues listees ici. */
+const VIEWS_BY_ROLE = {
+  'Opérateur':           ['nc-create','nc-list'],
+  'Chef de Service':      ['dashboard','nc-list','actions','reports'],
+  'Responsable Qualité': ['dashboard','nc-list','nc-create','complaints','actions','reports'],
+  'Administrateur':       ['dashboard','nc-list','nc-create','complaints','actions','reports'],
+};
+function allowedViews(role){ return VIEWS_BY_ROLE[role] || []; }
+function canAccessView(role, viewId){
+  const list = allowedViews(role);
+  if(viewId === 'nc-detail') return list.includes('nc-list'); // sous-vue de la liste des NC
+  return list.includes(viewId);
+}
+function defaultViewFor(role){ return allowedViews(role)[0] || 'nc-list'; }
+
+let state = {
+  authChecked:false,
+  loggedIn:false,
+  authMode:'login',
+  user:null,
+  role:null,
+  userName:'',
+  view:'dashboard',
+  selectedNcId:null,
+  selectedComplaintId:null,
+  ncTab:'info',
+  createTab:'info',
+  draftNc:null,
+  unsubscribers:[],
+  filters:{ nc:{q:'',dept:'',statut:''}, complaints:{q:'',statut:''} },
+  data:{ ncs:[], complaints:[] }
+};
+
+function renderPreuvePreview(draft){
+  if(draft._previewUrl){
+    return `<img src="${draft._previewUrl}" style="max-width:200px;max-height:160px;border-radius:8px;border:1px solid var(--border);object-fit:cover;">
+            <div class="hint">${esc(draft.preuve)}</div>`;
+  }
+  if(draft.preuveUrl){
+    return `<img src="${draft.preuveUrl}" style="max-width:200px;max-height:160px;border-radius:8px;border:1px solid var(--border);object-fit:cover;">
+            <div class="hint">${esc(draft.preuve)}</div>`;
+  }
+  return `<div class="hint">Aucun fichier sélectionné.</div>`;
+}
+
+function defaultDraftNc(){
+  return {
+    date: todayISOSafe(), type: NC_TYPES[0], departement: DEPARTEMENTS[0], gravite:'Moyenne',
+    description:'', preuve:'', preuveUrl:'', preuveFile:null,
+    specifique:{ designationProduit:'', ordreFabrication:'', fournisseur:'', dateReception:'', numBL:'', quantiteNC:'', numAudit:'', auditeur:'' },
+    analyse:{ methode:'', pourquoi:['','','',''], causeRacine:'', responsable:'', ishikawa:'' },
+    action:{ description:'', responsable:'', datePrevue:'', etat:'Non démarré', efficacite:'—', commentaire:'' }
+  };
+}
+function todayISOSafe(){ return new Date().toISOString().slice(0,10); }
+
+function renderTypeSpecificFields(d){
+  const s = d.specifique;
+  if(d.type === 'Production'){
+    return `
+      <div class="section-title" style="margin-top:14px;"><span class="dot"></span>Détails NC Production / au cours de fabrication (Interne)</div>
+      <div class="form-grid">
+        <div class="field"><label>Désignation du produit</label><input type="text" id="sp-designation" value="${esc(s.designationProduit)}" placeholder="Ex : Poste de travail aluminium"></div>
+        <div class="field"><label>Ordre de fabrication</label><input type="text" id="sp-ordreFab" value="${esc(s.ordreFabrication)}" placeholder="Ex : OF-2026-0312"></div>
+      </div>`;
+  }
+  if(d.type === 'Fournisseur'){
+    return `
+      <div class="section-title" style="margin-top:14px;"><span class="dot"></span>Détails NC Réception</div>
+      <div class="form-grid">
+        <div class="field"><label>Fournisseur</label><input type="text" id="sp-fournisseur" value="${esc(s.fournisseur)}" placeholder="Ex : Alu Distribution SARL"></div>
+        <div class="field"><label>Date de réception</label><input type="date" id="sp-dateReception" value="${s.dateReception}"></div>
+        <div class="field"><label>N° de BL</label><input type="text" id="sp-numBL" value="${esc(s.numBL)}" placeholder="Ex : BL-2026-1123"></div>
+        <div class="field"><label>Désignation du produit</label><input type="text" id="sp-designation" value="${esc(s.designationProduit)}" placeholder="Ex : Profilés aluminium 40x40"></div>
+        <div class="field full"><label>Quantité non conforme reçue</label><input type="text" id="sp-quantiteNC" value="${esc(s.quantiteNC)}" placeholder="Ex : 25 pièces"></div>
+      </div>`;
+  }
+  if(d.type === 'Système qualité'){
+    return `
+      <div class="section-title" style="margin-top:14px;"><span class="dot"></span>Détails NC Système Qualité (SMQ)</div>
+      <div class="form-grid">
+        <div class="field"><label>N° d'Audit</label><input type="text" id="sp-numAudit" value="${esc(s.numAudit)}" placeholder="Ex : AUD-2026-03"></div>
+        <div class="field"><label>Auditeur</label><input type="text" id="sp-auditeur" value="${esc(s.auditeur)}" placeholder="Ex : Responsable Qualité"></div>
+      </div>`;
+  }
+  return '';
+}
+
+function renderSpecifiqueDisplay(nc){
+  const s = nc.specifique;
+  if(!s) return '';
+  if(nc.type==='Production' && (s.designationProduit || s.ordreFabrication)){
+    return `<div class="section-title"><span class="dot"></span>Détails NC Production</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="k">Désignation du produit</div><div class="v">${s.designationProduit?esc(s.designationProduit):'—'}</div></div>
+        <div class="info-item"><div class="k">Ordre de fabrication</div><div class="v">${s.ordreFabrication?esc(s.ordreFabrication):'—'}</div></div>
+      </div>`;
+  }
+  if(nc.type==='Fournisseur' && (s.fournisseur || s.numBL || s.designationProduit || s.quantiteNC || s.dateReception)){
+    return `<div class="section-title"><span class="dot"></span>Détails NC Réception</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="k">Fournisseur</div><div class="v">${s.fournisseur?esc(s.fournisseur):'—'}</div></div>
+        <div class="info-item"><div class="k">Date de réception</div><div class="v">${s.dateReception?fmtDate(s.dateReception):'—'}</div></div>
+        <div class="info-item"><div class="k">N° de BL</div><div class="v">${s.numBL?esc(s.numBL):'—'}</div></div>
+        <div class="info-item"><div class="k">Désignation du produit</div><div class="v">${s.designationProduit?esc(s.designationProduit):'—'}</div></div>
+        <div class="info-item"><div class="k">Quantité non conforme</div><div class="v">${s.quantiteNC?esc(s.quantiteNC):'—'}</div></div>
+      </div>`;
+  }
+  if(nc.type==='Système qualité' && (s.numAudit || s.auditeur)){
+    return `<div class="section-title"><span class="dot"></span>Détails NC Système Qualité</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="k">N° d'Audit</div><div class="v">${s.numAudit?esc(s.numAudit):'—'}</div></div>
+        <div class="info-item"><div class="k">Auditeur</div><div class="v">${s.auditeur?esc(s.auditeur):'—'}</div></div>
+      </div>`;
+  }
+  return '';
+}
+
+/* ---------------- PERSISTENCE (Firebase Auth + Firestore) ---------------- */
+function upsertLocalNc(nc){
+  const i = state.data.ncs.findIndex(n=>n.id===nc.id);
+  if(i>=0) state.data.ncs[i] = nc; else state.data.ncs.push(nc);
+}
+function upsertLocalComplaint(rc){
+  const i = state.data.complaints.findIndex(c=>c.id===rc.id);
+  if(i>=0) state.data.complaints[i] = rc; else state.data.complaints.push(rc);
+}
+
+async function saveNc(nc){
+  try{
+    await db.collection('non_conformites').doc(nc.id).set(nc);
+  }catch(e){
+    console.error('Erreur de sauvegarde NC', e);
+    showToast('Erreur de sauvegarde — vérifie ta connexion', true);
+  }
+}
+async function saveComplaint(rc){
+  try{
+    await db.collection('reclamations').doc(rc.id).set(rc);
+  }catch(e){
+    console.error('Erreur de sauvegarde réclamation', e);
+    showToast('Erreur de sauvegarde — vérifie ta connexion', true);
+  }
+}
+
+function startFirestoreSync(){
+  stopFirestoreSync();
+  const u1 = db.collection('non_conformites').onSnapshot(snap=>{
+    state.data.ncs = snap.docs.map(d=>d.data());
+    if(state.loggedIn) render();
+  }, err=>console.error('Sync NC erreur', err));
+  const u2 = db.collection('reclamations').onSnapshot(snap=>{
+    state.data.complaints = snap.docs.map(d=>d.data());
+    if(state.loggedIn) render();
+  }, err=>console.error('Sync réclamations erreur', err));
+  state.unsubscribers = [u1, u2];
+}
+function stopFirestoreSync(){
+  state.unsubscribers.forEach(u=>{ try{ u(); }catch(e){} });
+  state.unsubscribers = [];
+  state.data = { ncs:[], complaints:[] };
+}
+
+async function seedIfEmpty(){
+  try{
+    const snap = await db.collection('non_conformites').limit(1).get();
+    if(!snap.empty) return;
+    const seed = seedData();
+    const batch = db.batch();
+    seed.ncs.forEach(nc=> batch.set(db.collection('non_conformites').doc(nc.id), nc));
+    seed.complaints.forEach(rc=> batch.set(db.collection('reclamations').doc(rc.id), rc));
+    await batch.commit();
+  }catch(e){ console.error('Erreur initialisation des exemples', e); }
+}
+
+async function fetchUserRole(uid, fallbackEmail){
+  try{
+    const doc = await db.collection('users').doc(uid).get();
+    if(doc.exists) return doc.data().role || 'Opérateur';
+  }catch(e){ console.error('Erreur lecture rôle', e); }
+  return 'Opérateur';
+}
+
+function authErrorMessage(err){
+  const map = {
+    'auth/invalid-email':'Adresse e-mail invalide.',
+    'auth/user-not-found':'Aucun compte ne correspond à cet e-mail.',
+    'auth/wrong-password':'Mot de passe incorrect.',
+    'auth/invalid-credential':'E-mail ou mot de passe incorrect.',
+    'auth/email-already-in-use':'Un compte existe déjà avec cet e-mail.',
+    'auth/weak-password':'Le mot de passe doit contenir au moins 6 caractères.',
+    'auth/too-many-requests':'Trop de tentatives — réessaie dans quelques minutes.',
+    'auth/missing-password':'Merci de renseigner un mot de passe.'
+  };
+  return map[err.code] || ('Erreur : ' + (err.message || 'connexion impossible.'));
+}
+
+function seedData(){
+  return {
+    ncs:[
+      { id:'nc1', numero:'NC-2026-001', date:'2026-06-20', type:'Production', departement:'Montage',
+        description:'Pièce rayée pendant montage', preuve:'photo_piece_001.jpg', gravite:'Moyenne', statut:'Ouverte',
+        specifique:{ designationProduit:'Poste de travail aluminium', ordreFabrication:'OF-2026-0312', fournisseur:'', dateReception:'', numBL:'', quantiteNC:'', numAudit:'', auditeur:'' },
+        analyse:{ methode:'5 Pourquoi', pourquoi:['Pourquoi la pièce est rayée ? Mauvais réglage machine','Pourquoi mauvais réglage ? Absence de contrôle avant production','',''], causeRacine:'Formation insuffisante', responsable:'Responsable Qualité', ishikawa:'' },
+        action:{ description:'Former les opérateurs au réglage machine', responsable:'Chef Production', datePrevue:'2026-06-30', etat:'En cours', efficacite:'—', commentaire:'' } },
+      { id:'nc2', numero:'NC-2026-002', date:'2026-06-21', type:'Client', departement:'SAV',
+        description:'Réclamation client sur défaut esthétique livraison', preuve:'', gravite:'Faible', statut:'Traitement',
+        specifique:{ designationProduit:'', ordreFabrication:'', fournisseur:'', dateReception:'', numBL:'', quantiteNC:'', numAudit:'', auditeur:'' },
+        analyse:{ methode:'', pourquoi:['','','',''], causeRacine:'', responsable:'', ishikawa:'' },
+        action:{ description:'', responsable:'', datePrevue:'', etat:'Non démarré', efficacite:'—', commentaire:'' } },
+      { id:'nc3', numero:'NC-2026-003', date:'2026-06-22', type:'Fournisseur', departement:'Achat',
+        description:'Lot de profilés aluminium non conforme aux dimensions', preuve:'rapport_controle.pdf', gravite:'Critique', statut:'Fermée',
+        specifique:{ designationProduit:'Profilés aluminium 40x40', ordreFabrication:'', fournisseur:'Alu Distribution SARL', dateReception:'2026-06-19', numBL:'BL-2026-0871', quantiteNC:'120 pièces', numAudit:'', auditeur:'' },
+        analyse:{ methode:'Ishikawa', pourquoi:['','','',''], causeRacine:'Cahier des charges fournisseur imprécis', responsable:'Resp. Achats', ishikawa:'Matière: tolérance non respectée / Méthode: contrôle réception insuffisant' },
+        action:{ description:'Revoir le cahier des charges et renforcer le contrôle réception', responsable:'Resp. Achats', datePrevue:'2026-06-18', etat:'Terminé', efficacite:'Oui', commentaire:'Aucune récidive depuis' } }
+    ],
+    complaints:[
+      { id:'rc1', numero:'R0001', referenceProduit:'REF-AL-2240', etat:'Résolu',
+        societe:'ABC Industries — Sfax, Tunisie', nomReclamant:'Karim Ben Ali', contact:'karim.benali@abc.com',
+        date:'2026-06-20', description:'Produit arrivé endommagé pendant le transport', preuve:'', preuveUrl:'',
+        dateReponse:'2026-06-22', actionImmediate:'Remplacement du produit', cause:'Transport / emballage insuffisant',
+        actionCorrective:"Amélioration de l'emballage et renforcement des coins", responsable:'Resp. Qualité',
+        dateRealisation:'2026-07-05', statut:'Fondée', cout:'320', remarques:'' }
+    ]
+  };
+}
+
+/* ---------------- HELPERS ---------------- */
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.floor(Math.random()*1000); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function fmtDate(d){ if(!d) return '—'; const [y,m,day]=d.split('-'); return day+'/'+m+'/'+y; }
+function esc(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function nextNcNumero(){
+  const year = new Date().getFullYear();
+  const n = state.data.ncs.length + 1;
+  return 'NC-'+year+'-'+String(n).padStart(3,'0');
+}
+function nextRcNumero(){
+  const n = state.data.complaints.length + 1;
+  return 'R'+String(n).padStart(4,'0');
+}
+function diffDays(d1, d2){
+  if(!d1 || !d2) return null;
+  const ms = new Date(d2) - new Date(d1);
+  if(isNaN(ms)) return null;
+  return Math.round(ms / 86400000);
+}
+function isLate(item){
+  if(!item.action) return false;
+  if(!item.action.datePrevue) return false;
+  if(item.action.etat === 'Terminé') return false;
+  return item.action.datePrevue < todayISO();
+}
+function ncStatutBadge(s){
+  const map = {'Ouverte':'b-ouverte','Traitement':'b-traitement','Fermée':'b-fermee'};
+  return '<span class="badge '+(map[s]||'b-traitement')+'">'+esc(s)+'</span>';
+}
+function rcEtatBadge(e){
+  const map = {'En cours':'b-traitement','Résolu':'b-fermee','Litige':'b-ouverte'};
+  return '<span class="badge '+(map[e]||'b-traitement')+'">'+esc(e||'—')+'</span>';
+}
+function rcStatutBadge(s){
+  const map = {'Fondée':'b-ouverte','Non Fondée':'b-fermee','En cours de traitement':'b-traitement'};
+  return s ? '<span class="badge '+(map[s]||'b-traitement')+'">'+esc(s)+'</span>' : '<span class="hint">—</span>';
+}
+function actionEtatBadge(item){
+  if(isLate(item)) return '<span class="badge b-retard">Retard</span>';
+  const map = {'Non démarré':'b-traitement','En cours':'b-encours','Terminé':'b-termine'};
+  const e = item.action ? item.action.etat : 'Non démarré';
+  return '<span class="badge '+(map[e]||'b-traitement')+'">'+esc(e)+'</span>';
+}
+function gravClass(g){
+  return g==='Critique' ? 'grav-critique' : g==='Moyenne' ? 'grav-moyenne' : 'grav-faible';
+}
+function canManage(){ return state.role === 'Responsable Qualité' || state.role === 'Administrateur'; }
+function showToast(msg, isError){
+  const old = document.querySelector('.toast');
+  if(old) old.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '<span class="dot" style="background:'+(isError?'#C0392B':'#2F9E6B')+'"></span>'+esc(msg);
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),250); }, 2600);
+}
+
+/* ---------------- KPI / STATS ---------------- */
+function computeKpis(){
+  const ncs = state.data.ncs;
+  const rcs = state.data.complaints;
+  // NC
+  const ouvertes  = ncs.filter(n=>n.statut==='Ouverte').length;
+  const fermees   = ncs.filter(n=>n.statut==='Fermée').length;
+  const retard    = ncs.filter(isLate).length + rcs.filter(c=>c.etat!=='Résolu' && c.dateRealisation && c.dateRealisation<todayISO()).length;
+  const tauxCloture = ncs.length ? Math.round(fermees/ncs.length*100) : 0;
+  // Réclamations
+  const rcTotal     = rcs.length;
+  const rcResolues  = rcs.filter(c=>c.etat==='Résolu').length;
+  const rcEnCours   = rcs.filter(c=>c.etat==='En cours').length;
+  const rcLitige    = rcs.filter(c=>c.etat==='Litige').length;
+  const rcFondees   = rcs.filter(c=>c.statut==='Fondée').length;
+  // Délai moyen de résolution (jours)
+  const resolvedWithDates = rcs.filter(c=>c.etat==='Résolu' && c.date && c.dateRealisation);
+  const delaiMoyen = resolvedWithDates.length
+    ? Math.round(resolvedWithDates.reduce((sum,c)=>sum+(diffDays(c.date,c.dateRealisation)||0),0)/resolvedWithDates.length)
+    : null;
+  // Taux de résolution
+  const tauxResolution = rcTotal ? Math.round(rcResolues/rcTotal*100) : 0;
+  return {ouvertes, fermees, retard, tauxCloture, rcTotal, rcResolues, rcEnCours, rcLitige, rcFondees, delaiMoyen, tauxResolution};
+}
+function evolutionParMois(){
+  const months = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+  const counts = new Array(12).fill(0);
+  state.data.ncs.forEach(n=>{
+    if(!n.date) return;
+    const m = parseInt(n.date.slice(5,7),10)-1;
+    if(m>=0 && m<12) counts[m]++;
+  });
+  // show only months up to current month, min 6 displayed
+  const curM = new Date().getMonth();
+  const start = Math.max(0, curM-5);
+  return months.slice(start, curM+1).map((label,i)=>({label, value:counts[start+i]}));
+}
+function repartitionParService(){
+  const total = state.data.ncs.length || 1;
+  const byDept = {};
+  state.data.ncs.forEach(n=>{ byDept[n.departement] = (byDept[n.departement]||0)+1; });
+  return Object.entries(byDept).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({name, pct: Math.round(count/total*100)}));
+}
+
+/* ---------------- RENDER: LOGIN ---------------- */
+const ROLE_META = [
+  { role:'Opérateur',           ic:'⚙',  desc:'Déclaration des non-conformités' },
+  { role:'Chef de Service',      ic:'📋', desc:'Suivi, rapports et actions' },
+  { role:'Responsable Qualité',  ic:'🔍', desc:'Gestion complète qualité' },
+  { role:'Administrateur',       ic:'🛡',  desc:'Accès total + administration' },
+];
+
+function renderLogin(){
+  const mode = state.authMode;
+  document.getElementById('app').innerHTML = `
+  <div class="login-wrap">
+    <div class="login-card">
+
+      <div class="login-logo">
+        <div class="sq">IQ</div>
+        <div class="login-title">ITEM QUALITY SYSTEM</div>
+      </div>
+      <div class="login-sub">Connectez-vous pour accéder à votre espace qualité.</div>
+
+      <div class="field">
+        <label>Adresse e-mail</label>
+        <input type="email" id="auth-email" placeholder="prenom.nom@item-tunisia.com">
+      </div>
+
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="auth-pass" placeholder="••••••••">
+      </div>
+
+      <div class="field">
+        <label>Votre rôle</label>
+        <div class="role-grid" id="role-grid">
+          <div class="role-opt active" data-role="Opérateur">Opérateur</div>
+          <div class="role-opt" data-role="Responsable Qualité">Responsable Qualité</div>
+          <div class="role-opt" data-role="Chef de Service">Chef de Service</div>
+          <div class="role-opt" data-role="Administrateur">Administrateur</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btn-auth-submit" style="padding:13px;margin-top:6px;">
+        ${mode === 'signup' ? 'Créer le compte' : 'Se connecter'}
+      </button>
+
+      <hr class="login-divider">
+      <div class="login-foot">
+        ${mode==='signup'
+          ? `Déjà un compte ? <a href="#" id="toggle-auth" style="color:var(--blue-accent);font-weight:700;">Se connecter</a>`
+          : `Pas encore de compte ? <a href="#" id="toggle-auth" style="color:var(--blue-accent);font-weight:700;">Créer un compte</a>`}
+      </div>
+    </div>
+  </div>`;
+
+  let selectedRole = 'Opérateur';
+
+  document.querySelectorAll('#role-grid .role-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('#role-grid .role-opt').forEach(o=>o.classList.remove('active'));
+      el.classList.add('active');
+      selectedRole = el.dataset.role;
+    });
+  });
+
+  document.getElementById('toggle-auth').addEventListener('click', (e)=>{
+    e.preventDefault();
+    state.authMode = mode === 'signup' ? 'login' : 'signup';
+    renderLogin();
+  });
+
+  document.getElementById('btn-auth-submit').addEventListener('click', async ()=>{
+    const email = document.getElementById('auth-email').value.trim();
+    const pass = document.getElementById('auth-pass').value;
+    if(!email || !pass){ showToast('Merci de renseigner e-mail et mot de passe', true); return; }
+    const btn = document.getElementById('btn-auth-submit');
+    btn.disabled = true; btn.textContent = 'Veuillez patienter…';
+    try{
+      if(mode === 'signup'){
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        await db.collection('users').doc(cred.user.uid).set({
+          email, role: selectedRole, createdAt: new Date().toISOString()
+        });
+      } else {
+        await auth.signInWithEmailAndPassword(email, pass);
+      }
+      // la suite (chargement du rôle, sync Firestore, affichage) est gérée par onAuthStateChanged
+    }catch(err){
+      showToast(authErrorMessage(err), true);
+      btn.disabled = false; btn.textContent = mode==='signup' ? 'Créer le compte' : 'Se connecter';
+    }
+  });
+}
+
+/* ---------------- SIDEBAR / SHELL ---------------- */
+const NAV_ITEMS = [
+  {id:'dashboard', label:'Tableau de bord', ic:'▦'},
+  {id:'nc-list', label:'Non-conformités', ic:'◷'},
+  {id:'nc-create', label:'Déclarer une NC', ic:'＋'},
+  {id:'complaints', label:'Réclamations clients', ic:'☎'},
+  {id:'actions', label:'Suivi des actions', ic:'✓'},
+  {id:'reports', label:'Rapports ISO', ic:'▤'},
+];
+
+function renderShell(innerHtml){
+  const visibleNav = NAV_ITEMS.filter(it=>canAccessView(state.role, it.id));
+  document.getElementById('app').innerHTML = `
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sb-logo">
+        <div class="sq">IQ</div>
+        <div class="name">ITEM QUALITY<small>SYSTEM v1.0</small></div>
+      </div>
+      <div class="sb-nav">
+        ${visibleNav.map(it=>`
+          <div class="sb-item ${state.view===it.id?'active':''}" data-nav="${it.id}">
+            <span class="ic">${it.ic}</span><span class="lbl">${it.label}</span>
+          </div>`).join('')}
+      </div>
+      <div class="sb-foot">
+        <div class="sb-role"><b>${esc(state.role)}</b>${state.user ? esc(state.user.email) : 'connecté'}</div>
+        <button class="btn btn-ghost btn-sm btn-block" id="btn-logout" style="border-color:rgba(255,255,255,0.25);color:#fff;">Se déconnecter</button>
+      </div>
+    </div>
+    <div class="main">
+      ${innerHtml}
+    </div>
+  </div>`;
+
+  document.querySelectorAll('.sb-item').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      state.view = el.dataset.nav; state.selectedNcId=null; state.selectedComplaintId=null;
+      if(el.dataset.nav === 'nc-create'){ state.draftNc=null; state.createTab='info'; }
+      render();
+    });
+  });
+  document.getElementById('btn-logout').addEventListener('click', async ()=>{
+    await auth.signOut();
+  });
+}
+
+function topbar(title, sub, actionsHtml){
+  return `<div class="topbar">
+    <div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>
+    <div style="display:flex;gap:10px;">${actionsHtml||''}</div>
+  </div>`;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+function renderDashboard(){
+  const k = computeKpis();
+  const evo = evolutionParMois();
+  const maxVal = Math.max(1, ...evo.map(e=>e.value));
+  const rep = repartitionParService();
+
+  const html = topbar('Tableau de bord qualité', "Vue d'ensemble basée sur MQ-ER-16 et MQ-ER-18") + `
+  <div class="content">
+
+    <!-- SECTION NC -->
+    <div class="kpi-section-title">Non-conformités</div>
+    <div class="kpi-row">
+      <div class="kpi-card c1">
+        <div class="kpi-icon">⚠</div>
+        <div class="label">NC OUVERTES</div>
+        <div class="value">${k.ouvertes}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c2">
+        <div class="kpi-icon">✓</div>
+        <div class="label">NC CLÔTURÉES</div>
+        <div class="value">${k.fermees}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c3">
+        <div class="kpi-icon">⏱</div>
+        <div class="label">ACTIONS EN RETARD</div>
+        <div class="value">${k.retard}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c4">
+        <div class="kpi-icon">%</div>
+        <div class="label">TAUX DE CLÔTURE NC</div>
+        <div class="value">${k.tauxCloture}<span style="font-size:14px;font-weight:600;color:var(--gray-light)">%</span></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <!-- SECTION RÉCLAMATIONS -->
+    <div class="kpi-section-title" style="margin-top:10px;">Réclamations clients</div>
+    <div class="kpi-row">
+      <div class="kpi-card c1">
+        <div class="kpi-icon">☎</div>
+        <div class="label">TOTAL RÉCLAMATIONS</div>
+        <div class="value">${k.rcTotal}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c2">
+        <div class="kpi-icon">✓</div>
+        <div class="label">RÉSOLUES</div>
+        <div class="value">${k.rcResolues}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c3">
+        <div class="kpi-icon">◷</div>
+        <div class="label">EN COURS</div>
+        <div class="value">${k.rcEnCours}</div>
+        <div class="bar"></div>
+      </div>
+      <div class="kpi-card c4">
+        <div class="kpi-icon">★</div>
+        <div class="label">TAUX DE RÉSOLUTION</div>
+        <div class="value">${k.tauxResolution}<span style="font-size:14px;font-weight:600;color:var(--gray-light)">%</span></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:6px;">
+      <div class="kpi-card-mini">
+        <span class="kpi-mini-label">Fondées</span>
+        <span class="kpi-mini-val">${k.rcFondees}</span>
+      </div>
+      <div class="kpi-card-mini">
+        <span class="kpi-mini-label">Litiges</span>
+        <span class="kpi-mini-val" style="color:var(--danger);">${k.rcLitige}</span>
+      </div>
+      <div class="kpi-card-mini">
+        <span class="kpi-mini-label">Délai moyen résolution</span>
+        <span class="kpi-mini-val">${k.delaiMoyen !== null ? k.delaiMoyen+' j' : '—'}</span>
+      </div>
+      <div class="kpi-card-mini">
+        <span class="kpi-mini-label">Total NC</span>
+        <span class="kpi-mini-val">${state.data.ncs.length}</span>
+      </div>
+    </div>
+
+    <div class="panel-row">
+      <div class="panel">
+        <h3>Évolution des non-conformités</h3>
+        ${evo.length ? `<div class="bars">
+          ${evo.map(e=>`<div class="col">
+            <div class="stack" style="height:100%;">
+              <div class="seg" style="height:${Math.max(6,(e.value/maxVal)*100)}%;"></div>
+            </div>
+            <div class="lbl">${e.label} (${e.value})</div>
+          </div>`).join('')}
+        </div>` : `<div class="empty-state"><p>Aucune donnée disponible</p></div>`}
+      </div>
+      <div class="panel">
+        <h3>Répartition par service</h3>
+        ${rep.length ? rep.map(r=>`
+          <div class="hbar-row">
+            <div class="name">${esc(r.name)}</div>
+            <div class="track"><div class="fill" style="width:${r.pct}%;"></div></div>
+            <div class="pct">${r.pct}%</div>
+          </div>`).join('') : `<div class="empty-state"><p>Aucune NC enregistrée</p></div>`}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Dernières non-conformités déclarées</h3>
+      <div class="card-table" style="box-shadow:none;">
+        <table>
+          <thead><tr><th>N°</th><th>Date</th><th>Type</th><th>Service</th><th>Gravité</th><th>État</th></tr></thead>
+          <tbody>
+          ${state.data.ncs.slice(-5).reverse().map(n=>`
+            <tr data-open-nc="${n.id}">
+              <td><b>${esc(n.numero)}</b></td><td>${fmtDate(n.date)}</td><td>${esc(n.type)}</td><td>${esc(n.departement)}</td>
+              <td><span class="grav ${gravClass(n.gravite)}">${esc(n.gravite)}</span></td><td>${ncStatutBadge(n.statut)}</td>
+            </tr>`).join('') || `<tr class="empty-row"><td colspan="6">Aucune non-conformité pour le moment</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+
+  renderShell(html);
+  document.querySelectorAll('[data-open-nc]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.selectedNcId = el.dataset.openNc; state.view='nc-detail'; state.ncTab='info'; render(); });
+  });
+}
+
+/* ---------------- NC LIST ---------------- */
+function renderNcList(){
+  const f = state.filters.nc;
+  let rows = state.data.ncs.slice();
+  if(f.q) rows = rows.filter(n => (n.numero+n.description).toLowerCase().includes(f.q.toLowerCase()));
+  if(f.dept) rows = rows.filter(n => n.departement === f.dept);
+  if(f.statut) rows = rows.filter(n => n.statut === f.statut);
+  rows.reverse();
+
+  const html = topbar('Non-conformités', 'Registre digital — remplace le suivi Excel', `
+      <button class="btn btn-primary" data-nav-go="nc-create">＋ Nouvelle NC</button>`) + `
+  <div class="content">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="text" id="f-q" placeholder="Rechercher (numéro, description)…" value="${esc(f.q)}">
+        <select id="f-dept"><option value="">Tous les services</option>${DEPARTEMENTS.map(d=>`<option value="${d}" ${f.dept===d?'selected':''}>${d}</option>`).join('')}</select>
+        <select id="f-statut"><option value="">Tous les statuts</option>${['Ouverte','Traitement','Fermée'].map(s=>`<option value="${s}" ${f.statut===s?'selected':''}>${s}</option>`).join('')}</select>
+      </div>
+      <div class="sub" style="color:var(--gray-text);font-size:12.5px;">${rows.length} non-conformité(s)</div>
+    </div>
+    <div class="card-table">
+      <table>
+        <thead><tr><th>N°</th><th>Date</th><th>Type</th><th>Service</th><th>Gravité</th><th>État</th></tr></thead>
+        <tbody>
+        ${rows.map(n=>`
+          <tr data-open-nc="${n.id}">
+            <td><b>${esc(n.numero)}</b></td><td>${fmtDate(n.date)}</td><td>${esc(n.type)}</td><td>${esc(n.departement)}</td>
+            <td><span class="grav ${gravClass(n.gravite)}">${esc(n.gravite)}</span></td><td>${ncStatutBadge(n.statut)}</td>
+          </tr>`).join('') || `<tr class="empty-row"><td colspan="6">Aucun résultat — modifiez les filtres ou déclarez une nouvelle NC</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  renderShell(html);
+  document.getElementById('f-q').addEventListener('input', e=>{ state.filters.nc.q = e.target.value; renderNcList(); });
+  document.getElementById('f-dept').addEventListener('change', e=>{ state.filters.nc.dept = e.target.value; renderNcList(); });
+  document.getElementById('f-statut').addEventListener('change', e=>{ state.filters.nc.statut = e.target.value; renderNcList(); });
+  document.querySelectorAll('[data-open-nc]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.selectedNcId = el.dataset.openNc; state.view='nc-detail'; state.ncTab='info'; render(); });
+  });
+  document.querySelectorAll('[data-nav-go]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      if(el.dataset.navGo === 'nc-create'){ state.draftNc=null; state.createTab='info'; }
+      state.view = el.dataset.navGo; render();
+    });
+  });
+}
+
+/* ---------------- NC CREATE ---------------- */
+function renderNcCreate(){
+  if(!state.draftNc) state.draftNc = defaultDraftNc();
+  const draft = state.draftNc;
+  const numero = nextNcNumero();
+
+  const ctabs = [
+    {id:'info', label:'Informations'},
+    {id:'cause', label:'Analyse des causes'},
+    {id:'action', label:'Action corrective'},
+  ];
+
+  let bodyHtml = '';
+  if(state.createTab === 'info'){
+    bodyHtml = `
+      <div class="form-grid">
+        <div class="field"><label>Numéro NC</label><input type="text" value="${numero}" disabled style="background:#FDEAEB;color:var(--gray-text);"></div>
+        <div class="field"><label>Date <span class="req">*</span></label><input type="date" id="nc-date" value="${draft.date}"></div>
+
+        <div class="field full">
+          <label>Type de NC <span class="req">*</span></label>
+          <div class="radio-group" id="nc-type-group">
+            ${NC_TYPES.map(t=>`<div class="radio-opt ${draft.type===t?'sel':''}" data-val="${t}">${t}</div>`).join('')}
+          </div>
+        </div>
+
+        <div class="field full">${renderTypeSpecificFields(draft)}</div>
+
+        <div class="field"><label>Service / Département <span class="req">*</span></label>
+          <select id="nc-dept">${DEPARTEMENTS.map(d=>`<option value="${d}" ${draft.departement===d?'selected':''}>${d}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Gravité <span class="req">*</span></label>
+          <select id="nc-grav">${['Faible','Moyenne','Critique'].map(g=>`<option ${draft.gravite===g?'selected':''}>${g}</option>`).join('')}</select>
+        </div>
+
+        <div class="field full">
+          <label>Description du problème <span class="req">*</span></label>
+          <textarea id="nc-desc" placeholder="Ex : pièce rayée pendant le montage…">${esc(draft.description)}</textarea>
+        </div>
+
+        <div class="field full">
+          <label>Photo / preuve</label>
+          <input type="file" id="nc-preuve-file" accept="image/*,application/pdf">
+          <div class="hint">Formats acceptés : images (JPG, PNG…) ou PDF. La photo sera stockée dans Firebase Storage.</div>
+          <div id="preuve-preview" style="margin-top:10px;">${renderPreuvePreview(draft)}</div>
+        </div>
+      </div>`;
+  } else if(state.createTab === 'cause'){
+    bodyHtml = `
+      <div class="section-title" style="margin-top:0;"><span class="dot"></span>Méthode d'analyse</div>
+      <div class="radio-group" id="methode-group" style="margin-bottom:18px;">
+        ${['5 Pourquoi','Ishikawa'].map(m=>`<div class="radio-opt ${draft.analyse.methode===m?'sel':''}" data-val="${m}">${m}</div>`).join('')}
+      </div>
+      <div id="methode-body">${renderMethodeBody(draft)}</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Cause racine identifiée</label>
+          <input type="text" id="cause-racine" value="${esc(draft.analyse.causeRacine)}" placeholder="Ex : formation insuffisante…">
+        </div>
+        <div class="field full">
+          <label>Responsable de l'analyse</label>
+          <input type="text" id="cause-resp" value="${esc(draft.analyse.responsable)}" placeholder="Ex : Responsable Qualité — Ali Ben Salem">
+        </div>
+      </div>
+      <div class="hint" style="margin-top:4px;">Cette étape peut être complétée dès la déclaration, ou plus tard par le Responsable Qualité depuis la fiche de la NC.</div>`;
+  } else if(state.createTab === 'action'){
+    const a = draft.action;
+    bodyHtml = `
+      <div class="form-grid">
+        <div class="field full"><label>Action corrective / préventive</label><textarea id="act-desc">${esc(a.description)}</textarea></div>
+        <div class="field"><label>Responsable</label><input type="text" id="act-resp" value="${esc(a.responsable)}"></div>
+        <div class="field"><label>Date prévue</label><input type="date" id="act-date" value="${a.datePrevue}"></div>
+        <div class="field"><label>État</label>
+          <select id="act-etat">${['Non démarré','En cours','Terminé'].map(s=>`<option value="${s}" ${a.etat===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Efficacité de l'action</label>
+          <select id="act-eff">${['—','Oui','Non'].map(s=>`<option value="${s}" ${a.efficacite===s?'selected':''}>${s==='—'?'Non évaluée':s}</option>`).join('')}</select>
+        </div>
+        <div class="field full"><label>Commentaire</label><textarea id="act-comment">${esc(a.commentaire)}</textarea></div>
+      </div>
+      <div class="hint">Cette étape est facultative à la création — elle peut être complétée plus tard.</div>`;
+  }
+
+  const html = topbar('Déclarer une non-conformité', 'Formulaire digital — remplace la fiche papier MQ-ER-16') + `
+  <div class="content">
+    <div class="form-card" style="max-width:820px;">
+      <div class="tabs">
+        ${ctabs.map(t=>`<div class="tab ${state.createTab===t.id?'active':''}" data-create-tab="${t.id}">${t.label}</div>`).join('')}
+      </div>
+      ${bodyHtml}
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-nc">Enregistrer la non-conformité</button>
+        <button class="btn btn-ghost" id="btn-cancel-nc">Annuler</button>
+      </div>
+    </div>
+  </div>`;
+
+  renderShell(html);
+
+  document.querySelectorAll('[data-create-tab]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.createTab = el.dataset.createTab; render(); });
+  });
+
+  if(state.createTab === 'info'){
+    document.querySelectorAll('#nc-type-group .radio-opt').forEach(el=>{
+      el.addEventListener('click', ()=>{ draft.type = el.dataset.val; render(); });
+    });
+    document.getElementById('nc-date').addEventListener('input', e=>{ draft.date = e.target.value; });
+    document.getElementById('nc-dept').addEventListener('change', e=>{ draft.departement = e.target.value; });
+    document.getElementById('nc-grav').addEventListener('change', e=>{ draft.gravite = e.target.value; });
+    document.getElementById('nc-desc').addEventListener('input', e=>{ draft.description = e.target.value; });
+    document.getElementById('nc-preuve-file').addEventListener('change', e=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      draft.preuveFile = file;
+      draft.preuve = file.name;
+      draft._previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : '';
+      render();
+    });
+    const spMap = {
+      'sp-designation':'designationProduit', 'sp-ordreFab':'ordreFabrication', 'sp-fournisseur':'fournisseur',
+      'sp-dateReception':'dateReception', 'sp-numBL':'numBL', 'sp-quantiteNC':'quantiteNC',
+      'sp-numAudit':'numAudit', 'sp-auditeur':'auditeur'
+    };
+    Object.keys(spMap).forEach(elId=>{
+      const el = document.getElementById(elId);
+      if(el) el.addEventListener('input', e=>{ draft.specifique[spMap[elId]] = e.target.value; });
+    });
+  }
+  if(state.createTab === 'cause'){
+    document.querySelectorAll('#methode-group .radio-opt').forEach(el=>{
+      el.addEventListener('click', ()=>{ draft.analyse.methode = el.dataset.val; render(); });
+    });
+    wireMethodeBody(draft);
+    document.getElementById('cause-racine').addEventListener('input', e=>{ draft.analyse.causeRacine = e.target.value; });
+    document.getElementById('cause-resp').addEventListener('input', e=>{ draft.analyse.responsable = e.target.value; });
+  }
+  if(state.createTab === 'action'){
+    document.getElementById('act-desc').addEventListener('input', e=>{ draft.action.description = e.target.value; });
+    document.getElementById('act-resp').addEventListener('input', e=>{ draft.action.responsable = e.target.value; });
+    document.getElementById('act-date').addEventListener('input', e=>{ draft.action.datePrevue = e.target.value; });
+    document.getElementById('act-etat').addEventListener('change', e=>{ draft.action.etat = e.target.value; });
+    document.getElementById('act-eff').addEventListener('change', e=>{ draft.action.efficacite = e.target.value; });
+    document.getElementById('act-comment').addEventListener('input', e=>{ draft.action.commentaire = e.target.value; });
+  }
+
+  document.getElementById('btn-cancel-nc').addEventListener('click', ()=>{
+    state.draftNc = null; state.createTab = 'info'; state.view = 'nc-list'; render();
+  });
+
+  document.getElementById('btn-save-nc').addEventListener('click', async ()=>{
+    if(!draft.description.trim() || !draft.date){ showToast('Merci de renseigner la date et la description', true); return; }
+    const btn = document.getElementById('btn-save-nc');
+    const ncId = uid('nc');
+    let preuveUrl = '';
+    if(draft.preuveFile){
+      btn.disabled = true; btn.textContent = 'Téléversement de la photo…';
+      try{
+        const ref = storage.ref().child('preuves/'+ncId+'/'+draft.preuveFile.name);
+        await ref.put(draft.preuveFile);
+        preuveUrl = await ref.getDownloadURL();
+      }catch(e){
+        console.error('Erreur de téléversement', e);
+        showToast('Erreur lors du téléversement de la photo', true);
+        btn.disabled = false; btn.textContent = "Enregistrer la non-conformité";
+        return;
+      }
+    }
+    const nc = {
+      id: ncId, numero, date: draft.date, type: draft.type, departement: draft.departement,
+      gravite: draft.gravite, description: draft.description.trim(), preuve: draft.preuve.trim(), preuveUrl,
+      specifique: draft.specifique,
+      statut:'Ouverte', analyse: draft.analyse, action: draft.action
+    };
+    upsertLocalNc(nc);
+    await saveNc(nc);
+    showToast('Non-conformité '+numero+' enregistrée');
+    state.draftNc = null; state.createTab = 'info';
+    state.selectedNcId = nc.id; state.view='nc-detail'; state.ncTab='info';
+    render();
+  });
+}
+
+/* ---------------- NC DETAIL ---------------- */
+function renderNcDetail(){
+  const nc = state.data.ncs.find(n=>n.id===state.selectedNcId);
+  if(!nc){ state.view='nc-list'; renderNcList(); return; }
+
+  const tabs = [
+    {id:'info', label:'Informations'},
+    {id:'cause', label:'Analyse des causes'},
+    {id:'action', label:'Action corrective'},
+  ];
+
+  let bodyHtml = '';
+  if(state.ncTab==='info'){
+    bodyHtml = `
+      <div class="info-grid">
+        <div class="info-item"><div class="k">Date</div><div class="v">${fmtDate(nc.date)}</div></div>
+        <div class="info-item"><div class="k">Type</div><div class="v">${esc(nc.type)}</div></div>
+        <div class="info-item"><div class="k">Service</div><div class="v">${esc(nc.departement)}</div></div>
+        <div class="info-item"><div class="k">Gravité</div><div class="v"><span class="grav ${gravClass(nc.gravite)}">${esc(nc.gravite)}</span></div></div>
+        <div class="info-item"><div class="k">Preuve</div><div class="v">${nc.preuve?esc(nc.preuve):'—'}</div></div>
+        <div class="info-item"><div class="k">Statut</div><div class="v">${ncStatutBadge(nc.statut)}</div></div>
+        <div class="info-item"><div class="k">Responsable analyse des causes</div><div class="v">${nc.analyse.responsable?esc(nc.analyse.responsable):'—'}</div></div>
+        <div class="info-item"><div class="k">Responsable action corrective</div><div class="v">${nc.action.responsable?esc(nc.action.responsable):'—'}</div></div>
+      </div>
+
+      ${renderSpecifiqueDisplay(nc)}
+
+      <div class="section-title"><span class="dot"></span>Description du problème</div>
+      <div class="panel" style="padding:16px 18px;">${esc(nc.description)}</div>
+
+      ${nc.preuveUrl ? `
+      <div class="section-title"><span class="dot"></span>Photo / preuve jointe</div>
+      <a href="${nc.preuveUrl}" target="_blank">
+        <img src="${nc.preuveUrl}" style="max-width:280px;max-height:220px;border-radius:10px;border:1px solid var(--border);object-fit:cover;">
+      </a>
+      <div class="hint" style="margin-top:6px;">${esc(nc.preuve)} — clique pour voir en plein écran</div>
+      ` : ''}
+
+      <div class="section-title"><span class="dot"></span>Mettre à jour le statut</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <select id="nc-statut-select" ${canManage()?'':'disabled'}>
+          ${['Ouverte','Traitement','Fermée'].map(s=>`<option value="${s}" ${nc.statut===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn btn-primary btn-sm" id="btn-save-statut" ${canManage()?'':'disabled'}>Mettre à jour</button>
+        ${!canManage()?'<span class="hint">Seul un responsable qualité peut modifier le statut</span>':''}
+      </div>`;
+  } else if(state.ncTab==='cause'){
+    const p = nc.analyse.pourquoi;
+    bodyHtml = `
+      <div class="section-title"><span class="dot"></span>Méthode d'analyse</div>
+      <div class="radio-group" id="methode-group" style="margin-bottom:18px;">
+        ${['5 Pourquoi','Ishikawa'].map(m=>`<div class="radio-opt ${nc.analyse.methode===m?'sel':''}" data-val="${m}">${m}</div>`).join('')}
+      </div>
+      <div id="methode-body">
+        ${renderMethodeBody(nc)}
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Cause racine identifiée</label>
+          <input type="text" id="cause-racine" value="${esc(nc.analyse.causeRacine)}" placeholder="Ex : formation insuffisante…" ${canManage()?'':'disabled'}>
+        </div>
+        <div class="field full">
+          <label>Responsable de l'analyse</label>
+          <input type="text" id="cause-resp" value="${esc(nc.analyse.responsable)}" placeholder="Ex : Responsable Qualité — Ali Ben Salem" ${canManage()?'':'disabled'}>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-cause" ${canManage()?'':'disabled'}>Enregistrer l'analyse</button>
+        ${!canManage()?'<span class="hint" style="align-self:center;">Lecture seule pour ce rôle</span>':''}
+      </div>`;
+  } else if(state.ncTab==='action'){
+    const a = nc.action;
+    bodyHtml = `
+      <div class="form-grid">
+        <div class="field full"><label>Action corrective / préventive</label>
+          <textarea id="act-desc" ${canManage()?'':'disabled'}>${esc(a.description)}</textarea></div>
+        <div class="field"><label>Responsable</label><input type="text" id="act-resp" value="${esc(a.responsable)}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>Date prévue</label><input type="date" id="act-date" value="${a.datePrevue}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>État</label>
+          <select id="act-etat" ${canManage()?'':'disabled'}>
+            ${['Non démarré','En cours','Terminé'].map(s=>`<option value="${s}" ${a.etat===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Efficacité de l'action</label>
+          <select id="act-eff" ${canManage()?'':'disabled'}>
+            ${['—','Oui','Non'].map(s=>`<option value="${s}" ${a.efficacite===s?'selected':''}>${s==='—'?'Non évaluée':s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field full"><label>Commentaire</label><textarea id="act-comment" ${canManage()?'':'disabled'}>${esc(a.commentaire)}</textarea></div>
+      </div>
+      ${isLate(nc) ? '<div class="badge b-retard" style="margin-bottom:10px;">⚠ Action en retard</div>' : ''}
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-action" ${canManage()?'':'disabled'}>Enregistrer l'action</button>
+        ${!canManage()?'<span class="hint" style="align-self:center;">Lecture seule pour ce rôle</span>':''}
+      </div>`;
+  }
+
+  const html = topbar('Détail de la non-conformité', '') + `
+  <div class="content">
+    <button class="btn btn-ghost btn-sm" data-nav-go="nc-list" style="margin-bottom:16px;">← Retour à la liste</button>
+    <div class="detail-head">
+      <div><h2>${esc(nc.numero)}</h2><div class="meta">${esc(nc.description)}</div></div>
+      <div>${ncStatutBadge(nc.statut)}</div>
+    </div>
+    <div class="tabs">
+      ${tabs.map(t=>`<div class="tab ${state.ncTab===t.id?'active':''}" data-tab="${t.id}">${t.label}</div>`).join('')}
+    </div>
+    ${bodyHtml}
+  </div>`;
+
+  renderShell(html);
+  document.querySelectorAll('[data-nav-go]').forEach(el=> el.addEventListener('click', ()=>{ state.view = el.dataset.navGo; render(); }));
+  document.querySelectorAll('.tab').forEach(el=> el.addEventListener('click', ()=>{ state.ncTab = el.dataset.tab; render(); }));
+
+  if(state.ncTab==='info'){
+    document.getElementById('btn-save-statut').addEventListener('click', async ()=>{
+      nc.statut = document.getElementById('nc-statut-select').value;
+      await saveNc(nc); showToast('Statut mis à jour'); render();
+    });
+  }
+  if(state.ncTab==='cause'){
+    document.querySelectorAll('#methode-group .radio-opt').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        if(!canManage()) return;
+        nc.analyse.methode = el.dataset.val;
+        render();
+      });
+    });
+    wireMethodeBody(nc);
+    document.getElementById('btn-save-cause').addEventListener('click', async ()=>{
+      nc.analyse.causeRacine = document.getElementById('cause-racine').value.trim();
+      nc.analyse.responsable = document.getElementById('cause-resp').value.trim();
+      await saveNc(nc); showToast('Analyse des causes enregistrée'); render();
+    });
+  }
+  if(state.ncTab==='action'){
+    document.getElementById('btn-save-action').addEventListener('click', async ()=>{
+      nc.action.description = document.getElementById('act-desc').value.trim();
+      nc.action.responsable = document.getElementById('act-resp').value.trim();
+      nc.action.datePrevue = document.getElementById('act-date').value;
+      nc.action.etat = document.getElementById('act-etat').value;
+      nc.action.efficacite = document.getElementById('act-eff').value;
+      nc.action.commentaire = document.getElementById('act-comment').value.trim();
+      await saveNc(nc); showToast('Action corrective enregistrée'); render();
+    });
+  }
+}
+
+function renderMethodeBody(nc){
+  if(nc.analyse.methode === 'Ishikawa'){
+    return `<div class="field full"><label>Notes Ishikawa (Matière, Méthode, Main d'œuvre, Machine, Milieu)</label>
+      <textarea id="ishikawa-notes" ${canManage()?'':'disabled'} placeholder="Ex : Matière — tolérance non respectée / Méthode — contrôle réception insuffisant…">${esc(nc.analyse.ishikawa)}</textarea></div>`;
+  }
+  if(nc.analyse.methode === '5 Pourquoi'){
+    return nc.analyse.pourquoi.map((val,i)=>`
+      <div class="pourquoi-row">
+        <div class="n">${i+1}</div>
+        <input type="text" data-pq="${i}" value="${esc(val)}" placeholder="Pourquoi… ?" ${canManage()?'':'disabled'}>
+      </div>`).join('');
+  }
+  return `<div class="hint">Choisissez une méthode d'analyse (5 Pourquoi ou Ishikawa) pour commencer.</div>`;
+}
+function wireMethodeBody(nc){
+  document.querySelectorAll('[data-pq]').forEach(el=>{
+    el.addEventListener('input', ()=>{ nc.analyse.pourquoi[parseInt(el.dataset.pq,10)] = el.value; });
+  });
+  const ish = document.getElementById('ishikawa-notes');
+  if(ish) ish.addEventListener('input', ()=>{ nc.analyse.ishikawa = ish.value; });
+}
+
+/* ---------------- COMPLAINTS LIST / CREATE / DETAIL ---------------- */
+const RC_ETATS = ['En cours','Résolu','Litige'];
+const RC_STATUTS = ['Fondée','Non Fondée','En cours de traitement'];
+
+function defaultDraftRc(){
+  return {
+    referenceProduit:'', etat:'En cours', societe:'', nomReclamant:'', contact:'',
+    date: todayISOSafe(), description:'', preuve:'', preuveUrl:'', preuveFile:null, _previewUrl:'',
+    dateReponse:'', actionImmediate:'', cause:'', actionCorrective:'', responsable:'',
+    dateRealisation:'', statut:'En cours de traitement', cout:'', remarques:''
+  };
+}
+
+function renderComplaints(){
+  if(state.selectedComplaintId){ renderComplaintDetail(); return; }
+  const f = state.filters.complaints;
+  let rows = state.data.complaints.slice();
+  if(f.q) rows = rows.filter(c => (c.numero+' '+c.societe+' '+c.nomReclamant+' '+c.referenceProduit).toLowerCase().includes(f.q.toLowerCase()));
+  if(f.statut) rows = rows.filter(c => c.etat === f.statut);
+  rows.reverse();
+
+  const html = topbar('Réclamations clients', 'Registre digital — conforme à MQ-ER-18', `
+      <button class="btn btn-primary" id="btn-new-rc">＋ Nouvelle réclamation</button>`) + `
+  <div class="content">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="text" id="f-rc-q" placeholder="Rechercher (société, réclamant, référence, numéro)…" value="${esc(f.q)}">
+        <select id="f-rc-statut"><option value="">Tous les états</option>${RC_ETATS.map(s=>`<option value="${s}" ${f.statut===s?'selected':''}>${s}</option>`).join('')}</select>
+      </div>
+      <div class="sub" style="color:var(--gray-text);font-size:12.5px;">${rows.length} réclamation(s)</div>
+    </div>
+    <div class="card-table">
+      <table>
+        <thead><tr><th>N°</th><th>Société</th><th>Réclamant</th><th>Date réclamation</th><th>État</th><th>Statut</th><th>Coût (TND)</th></tr></thead>
+        <tbody>
+        ${rows.map(c=>`
+          <tr data-open-rc="${c.id}">
+            <td><b>${esc(c.numero)}</b></td><td>${esc(c.societe||'—')}</td><td>${esc(c.nomReclamant||'—')}</td><td>${fmtDate(c.date)}</td>
+            <td>${rcEtatBadge(c.etat)}</td><td>${rcStatutBadge(c.statut)}</td><td>${esc(c.cout||'—')}</td>
+          </tr>`).join('') || `<tr class="empty-row"><td colspan="7">Aucune réclamation enregistrée</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  renderShell(html);
+  document.getElementById('f-rc-q').addEventListener('input', e=>{ state.filters.complaints.q = e.target.value; renderComplaints(); });
+  document.getElementById('f-rc-statut').addEventListener('change', e=>{ state.filters.complaints.statut = e.target.value; renderComplaints(); });
+  document.getElementById('btn-new-rc').addEventListener('click', ()=>{ state.draftRc = defaultDraftRc(); renderComplaintCreate(); });
+  document.querySelectorAll('[data-open-rc]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.selectedComplaintId = el.dataset.openRc; render(); });
+  });
+}
+
+function renderComplaintCreate(){
+  if(!state.draftRc) state.draftRc = defaultDraftRc();
+  const d = state.draftRc;
+  const numero = nextRcNumero();
+
+  const html = topbar('Nouvelle réclamation client', 'Formulaire digital — conforme à MQ-ER-18') + `
+  <div class="content">
+    <div class="form-card" style="max-width:860px;">
+      <div class="form-grid">
+        <div class="field"><label>N° Réclamation</label><input type="text" value="${numero}" disabled style="background:#FDEAEB;color:var(--gray-text);"></div>
+        <div class="field"><label>Référence produit</label><input type="text" id="rc-ref" value="${esc(d.referenceProduit)}" placeholder="Ex : REF-AL-2240"></div>
+
+        <div class="field"><label>Date réclamation <span class="req">*</span></label><input type="date" id="rc-date" value="${d.date}"></div>
+        <div class="field"><label>État réclamation</label>
+          <select id="rc-etat">${RC_ETATS.map(s=>`<option value="${s}" ${d.etat===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+
+        <div class="field full" style="margin-top:6px;"></div>
+        <div class="section-title full" style="grid-column:1/-1;margin:0 0 4px;"><span class="dot"></span>Identification du client</div>
+        <div class="field"><label>Société et coordonnées <span class="req">*</span></label><input type="text" id="rc-societe" value="${esc(d.societe)}" placeholder="Ex : ABC Industries — Sfax, Tunisie"></div>
+        <div class="field"><label>Nom et prénom du réclamant</label><input type="text" id="rc-nom" value="${esc(d.nomReclamant)}" placeholder="Ex : Karim Ben Ali"></div>
+        <div class="field full"><label>Contact</label><input type="text" id="rc-contact" value="${esc(d.contact)}" placeholder="Ex : karim.benali@abc.com — +216 ## ### ###"></div>
+
+        <div class="field full"><label>Description de la réclamation / message client <span class="req">*</span></label>
+          <textarea id="rc-desc" placeholder="Décrire la réclamation telle que formulée par le client…">${esc(d.description)}</textarea>
+        </div>
+
+        <div class="field full">
+          <label>Preuve de réception</label>
+          <input type="file" id="rc-preuve-file" accept="image/*,application/pdf">
+          <div class="hint">Photo, e-mail ou document justifiant la réclamation (stocké dans Firebase Storage).</div>
+          <div id="rc-preuve-preview" style="margin-top:10px;">${renderPreuvePreview(d)}</div>
+        </div>
+
+        <div class="field full" style="margin-top:2px;"></div>
+        <div class="section-title full" style="grid-column:1/-1;margin:0 0 4px;"><span class="dot"></span>Traitement de la réclamation</div>
+        <div class="field"><label>Date de réponse</label><input type="date" id="rc-date-reponse" value="${d.dateReponse}"></div>
+        <div class="field"><label>Action immédiate</label><input type="text" id="rc-immediate" value="${esc(d.actionImmediate)}" placeholder="Ex : remplacement du produit"></div>
+
+        <div class="field full"><label>Causes</label><input type="text" id="rc-cause" value="${esc(d.cause)}" placeholder="Ex : transport / emballage insuffisant"></div>
+        <div class="field full"><label>Actions correctives</label><input type="text" id="rc-corrective" value="${esc(d.actionCorrective)}" placeholder="Ex : amélioration de l'emballage"></div>
+
+        <div class="field"><label>Responsable d'action</label><input type="text" id="rc-resp" value="${esc(d.responsable)}" placeholder="Ex : Resp. Qualité"></div>
+        <div class="field"><label>Date de réalisation</label><input type="date" id="rc-date-real" value="${d.dateRealisation}"></div>
+
+        <div class="field"><label>Statut de réclamation</label>
+          <select id="rc-statut">${RC_STATUTS.map(s=>`<option value="${s}" ${d.statut===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Coût relatif à la réclamation (TND)</label><input type="number" id="rc-cout" value="${esc(d.cout)}" placeholder="0"></div>
+
+        <div class="field full"><label>Autres remarques</label><textarea id="rc-remarques">${esc(d.remarques)}</textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-rc">Enregistrer la réclamation</button>
+        <button class="btn btn-ghost" id="btn-cancel-rc">Annuler</button>
+      </div>
+    </div>
+  </div>`;
+  renderShell(html);
+
+  document.getElementById('rc-ref').addEventListener('input', e=>{ d.referenceProduit = e.target.value; });
+  document.getElementById('rc-date').addEventListener('input', e=>{ d.date = e.target.value; });
+  document.getElementById('rc-etat').addEventListener('change', e=>{ d.etat = e.target.value; });
+  document.getElementById('rc-societe').addEventListener('input', e=>{ d.societe = e.target.value; });
+  document.getElementById('rc-nom').addEventListener('input', e=>{ d.nomReclamant = e.target.value; });
+  document.getElementById('rc-contact').addEventListener('input', e=>{ d.contact = e.target.value; });
+  document.getElementById('rc-desc').addEventListener('input', e=>{ d.description = e.target.value; });
+  document.getElementById('rc-date-reponse').addEventListener('input', e=>{ d.dateReponse = e.target.value; });
+  document.getElementById('rc-immediate').addEventListener('input', e=>{ d.actionImmediate = e.target.value; });
+  document.getElementById('rc-cause').addEventListener('input', e=>{ d.cause = e.target.value; });
+  document.getElementById('rc-corrective').addEventListener('input', e=>{ d.actionCorrective = e.target.value; });
+  document.getElementById('rc-resp').addEventListener('input', e=>{ d.responsable = e.target.value; });
+  document.getElementById('rc-date-real').addEventListener('input', e=>{ d.dateRealisation = e.target.value; });
+  document.getElementById('rc-statut').addEventListener('change', e=>{ d.statut = e.target.value; });
+  document.getElementById('rc-cout').addEventListener('input', e=>{ d.cout = e.target.value; });
+  document.getElementById('rc-remarques').addEventListener('input', e=>{ d.remarques = e.target.value; });
+  document.getElementById('rc-preuve-file').addEventListener('change', e=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    d.preuveFile = file; d.preuve = file.name;
+    d._previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : '';
+    render();
+  });
+
+  document.getElementById('btn-cancel-rc').addEventListener('click', ()=>{ state.draftRc=null; state.view='complaints'; render(); });
+
+  document.getElementById('btn-save-rc').addEventListener('click', async ()=>{
+    if(!d.societe.trim() || !d.description.trim() || !d.date){ showToast('Merci de renseigner la société, la date et la description', true); return; }
+    const btn = document.getElementById('btn-save-rc');
+    const rcId = uid('rc');
+    let preuveUrl = '';
+    if(d.preuveFile){
+      btn.disabled = true; btn.textContent = 'Téléversement de la preuve…';
+      try{
+        const ref = storage.ref().child('preuves_reclamations/'+rcId+'/'+d.preuveFile.name);
+        await ref.put(d.preuveFile);
+        preuveUrl = await ref.getDownloadURL();
+      }catch(e){
+        console.error('Erreur de téléversement', e);
+        showToast('Erreur lors du téléversement de la preuve', true);
+        btn.disabled = false; btn.textContent = 'Enregistrer la réclamation';
+        return;
+      }
+    }
+    const rc = {
+      id: rcId, numero, referenceProduit: d.referenceProduit.trim(), etat: d.etat,
+      societe: d.societe.trim(), nomReclamant: d.nomReclamant.trim(), contact: d.contact.trim(),
+      date: d.date, description: d.description.trim(), preuve: d.preuve.trim(), preuveUrl,
+      dateReponse: d.dateReponse, actionImmediate: d.actionImmediate.trim(), cause: d.cause.trim(),
+      actionCorrective: d.actionCorrective.trim(), responsable: d.responsable.trim(),
+      dateRealisation: d.dateRealisation, statut: d.statut, cout: d.cout.toString().trim(), remarques: d.remarques.trim()
+    };
+    upsertLocalComplaint(rc);
+    await saveComplaint(rc);
+    showToast('Réclamation '+numero+' enregistrée');
+    state.draftRc = null;
+    state.selectedComplaintId = rc.id; state.view='complaints'; render();
+  });
+}
+
+function renderComplaintDetail(){
+  const rc = state.data.complaints.find(c=>c.id===state.selectedComplaintId);
+  if(!rc){ state.view='complaints'; renderComplaints(); return; }
+  const delaiReponse = diffDays(rc.date, rc.dateReponse);
+  const delaiResolution = diffDays(rc.date, rc.dateRealisation);
+
+  const html = topbar('Détail de la réclamation', '', `<button class="btn btn-primary" id="btn-8d">📋 Rapport 8D</button>`) + `
+  <div class="content">
+    <button class="btn btn-ghost btn-sm" id="btn-back-rc" style="margin-bottom:16px;">← Retour à la liste</button>
+    <div class="detail-head">
+      <div><h2>${esc(rc.numero)}</h2><div class="meta">${esc(rc.societe||'—')}${rc.nomReclamant?' — '+esc(rc.nomReclamant):''}</div></div>
+      <div>${rcEtatBadge(rc.etat)}</div>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><div class="k">Référence produit</div><div class="v">${rc.referenceProduit?esc(rc.referenceProduit):'—'}</div></div>
+      <div class="info-item"><div class="k">Date réclamation</div><div class="v">${fmtDate(rc.date)}</div></div>
+      <div class="info-item"><div class="k">Contact</div><div class="v">${rc.contact?esc(rc.contact):'—'}</div></div>
+      <div class="info-item"><div class="k">Statut réclamation</div><div class="v">${rcStatutBadge(rc.statut)}</div></div>
+      <div class="info-item"><div class="k">Délai 1ère réponse</div><div class="v">${delaiReponse!==null?delaiReponse+' j':'—'}</div></div>
+      <div class="info-item"><div class="k">Délai résolution</div><div class="v">${delaiResolution!==null?delaiResolution+' j':'—'}</div></div>
+    </div>
+
+    ${rc.preuveUrl ? `
+    <div class="section-title"><span class="dot"></span>Preuve de réception jointe</div>
+    <a href="${rc.preuveUrl}" target="_blank">
+      <img src="${rc.preuveUrl}" style="max-width:280px;max-height:220px;border-radius:10px;border:1px solid var(--border);object-fit:cover;">
+    </a>
+    <div class="hint" style="margin-top:6px;margin-bottom:10px;">${esc(rc.preuve)} — clique pour voir en plein écran</div>
+    ` : ''}
+
+    <div class="form-card" style="padding:22px;max-width:none;">
+      <div class="form-grid">
+        <div class="field"><label>État réclamation</label>
+          <select id="d-etat" ${canManage()?'':'disabled'}>${RC_ETATS.map(s=>`<option value="${s}" ${rc.etat===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Statut réclamation</label>
+          <select id="d-statut" ${canManage()?'':'disabled'}>${RC_STATUTS.map(s=>`<option value="${s}" ${rc.statut===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="field full"><label>Description / message client</label><textarea id="d-desc" ${canManage()?'':'disabled'}>${esc(rc.description)}</textarea></div>
+        <div class="field"><label>Date de réponse</label><input type="date" id="d-date-reponse" value="${rc.dateReponse}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>Action immédiate</label><input type="text" id="d-immediate" value="${esc(rc.actionImmediate)}" ${canManage()?'':'disabled'}></div>
+        <div class="field full"><label>Causes</label><input type="text" id="d-cause" value="${esc(rc.cause)}" ${canManage()?'':'disabled'}></div>
+        <div class="field full"><label>Actions correctives</label><input type="text" id="d-corrective" value="${esc(rc.actionCorrective)}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>Responsable d'action</label><input type="text" id="d-resp" value="${esc(rc.responsable)}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>Date de réalisation</label><input type="date" id="d-date-real" value="${rc.dateRealisation}" ${canManage()?'':'disabled'}></div>
+        <div class="field"><label>Coût (TND)</label><input type="number" id="d-cout" value="${esc(rc.cout)}" ${canManage()?'':'disabled'}></div>
+        <div class="field full"><label>Autres remarques</label><textarea id="d-remarques" ${canManage()?'':'disabled'}>${esc(rc.remarques)}</textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-rc-detail" ${canManage()?'':'disabled'}>Enregistrer</button>
+        ${!canManage()?'<span class="hint" style="align-self:center;">Lecture seule pour ce rôle</span>':''}
+      </div>
+    </div>
+  </div>`;
+  renderShell(html);
+  document.getElementById('btn-back-rc').addEventListener('click', ()=>{ state.selectedComplaintId=null; render(); });
+  document.getElementById('btn-8d').addEventListener('click', ()=>{ open8dModal(rc); });
+  document.getElementById('btn-save-rc-detail').addEventListener('click', async ()=>{
+    rc.etat = document.getElementById('d-etat').value;
+    rc.statut = document.getElementById('d-statut').value;
+    rc.description = document.getElementById('d-desc').value.trim();
+    rc.dateReponse = document.getElementById('d-date-reponse').value;
+    rc.actionImmediate = document.getElementById('d-immediate').value.trim();
+    rc.cause = document.getElementById('d-cause').value.trim();
+    rc.actionCorrective = document.getElementById('d-corrective').value.trim();
+    rc.responsable = document.getElementById('d-resp').value.trim();
+    rc.dateRealisation = document.getElementById('d-date-real').value;
+    rc.cout = document.getElementById('d-cout').value.trim();
+    rc.remarques = document.getElementById('d-remarques').value.trim();
+    await saveComplaint(rc); showToast('Réclamation mise à jour'); render();
+  });
+}
+
+/* ---------------- ACTIONS TRACKING ---------------- */
+function renderActions(){
+  const rows = state.data.ncs.filter(n=>n.action && n.action.description).map(n=>({
+    ref:n.numero, type:'NC', desc:n.action.description, resp:n.action.responsable,
+    date:n.action.datePrevue, etat:n.action.etat, late:isLate(n)
+  })).concat(state.data.complaints.filter(c=>c.actionCorrective).map(c=>({
+    ref:c.numero, type:'Réclamation', desc:c.actionCorrective, resp:c.responsable,
+    date:c.dateRealisation, etat: c.etat==='Résolu' ? 'Terminé' : 'En cours',
+    late: c.etat!=='Résolu' && c.dateRealisation && c.dateRealisation<todayISO()
+  })));
+
+  const html = topbar('Suivi des actions', 'Vue consolidée des actions correctives — NC et réclamations') + `
+  <div class="content">
+    <div class="card-table">
+      <table>
+        <thead><tr><th>Référence</th><th>Origine</th><th>Action</th><th>Responsable</th><th>Échéance</th><th>État</th></tr></thead>
+        <tbody>
+        ${rows.map(r=>`
+          <tr>
+            <td><b>${esc(r.ref)}</b></td><td>${r.type}</td><td>${esc(r.desc)}</td><td>${esc(r.resp||'—')}</td>
+            <td>${fmtDate(r.date)}</td>
+            <td>${r.late ? '<span class="badge b-retard">Retard</span>' : '<span class="badge '+(r.etat==='Terminé'?'b-termine':'b-encours')+'">'+esc(r.etat)+'</span>'}</td>
+          </tr>`).join('') || `<tr class="empty-row"><td colspan="6">Aucune action en cours</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+  renderShell(html);
+}
+
+/* ---------------- REPORTS ---------------- */
+function renderReports(){
+  const ncs = state.data.ncs;
+  const total = ncs.length;
+  const resolues = ncs.filter(n=>n.statut==='Fermée').length;
+  const actionsTotal = ncs.filter(n=>n.action && n.action.description).length;
+  const actionsEff = ncs.filter(n=>n.action && n.action.efficacite==='Oui').length;
+  const tauxEff = actionsTotal ? Math.round(actionsEff/actionsTotal*100) : 0;
+  const tauxResolution = total ? Math.round(resolues/total*100) : 0;
+
+  const html = topbar('Rapports qualité ISO 9001', 'Indicateurs pour audit — export et impression') + `
+  <div class="content">
+    <div class="kpi-row">
+      <div class="kpi-card c1"><div class="label">NOMBRE DE NC</div><div class="value">${total}</div><div class="bar"></div></div>
+      <div class="kpi-card c2"><div class="label">NC RÉSOLUES</div><div class="value">${resolues}</div><div class="bar"></div></div>
+      <div class="kpi-card c3"><div class="label">TAUX DE RÉSOLUTION</div><div class="value">${tauxResolution}%</div><div class="bar"></div></div>
+      <div class="kpi-card c4"><div class="label">TAUX D'EFFICACITÉ ACTIONS</div><div class="value">${tauxEff}%</div><div class="bar"></div></div>
+    </div>
+    <div class="panel">
+      <h3>Synthèse pour audit</h3>
+      <p style="font-size:13.5px;color:var(--navy-dark);line-height:1.7;">
+        Sur la période analysée, ITEM Tunisia a enregistré <b>${total}</b> non-conformité(s), dont <b>${resolues}</b> clôturée(s)
+        (taux de résolution de <b>${tauxResolution}%</b>). Parmi les <b>${actionsTotal}</b> action(s) corrective(s) mises en place,
+        <b>${actionsEff}</b> ont été évaluées comme efficaces, soit un taux d'efficacité de <b>${tauxEff}%</b>.
+        Le registre des réclamations clients (MQ-ER-18) comptabilise <b>${state.data.complaints.length}</b> réclamation(s).
+      </p>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-export-csv">⬇ Exporter en CSV</button>
+        <button class="btn btn-ghost" id="btn-print">🖶 Imprimer le rapport</button>
+      </div>
+    </div>
+  </div>`;
+  renderShell(html);
+
+  document.getElementById('btn-print').addEventListener('click', ()=> window.print());
+  document.getElementById('btn-export-csv').addEventListener('click', ()=>{
+    let csv = 'Numero;Date;Type;Service;Gravite;Statut;Action;Responsable;DatePrevue;EtatAction;Efficacite\\n';
+    ncs.forEach(n=>{
+      csv += [n.numero,n.date,n.type,n.departement,n.gravite,n.statut,
+        (n.action.description||'').replace(/;/g,','), n.action.responsable||'', n.action.datePrevue||'',
+        n.action.etat||'', n.action.efficacite||''].join(';') + '\\n';
+    });
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'rapport_qualite_ITEM.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Export CSV généré');
+  });
+}
+
+/* ============================================================
+   RAPPORT 8D — Génération automatique depuis les données RC
+   ============================================================ */
+
+function get8dData(rc){
+  const saved = rc._8d || {};
+  return {
+    D1_equipe:      saved.D1_equipe      || 'Responsable Qualité, Chef de Service concerné, Opérateur référent',
+    D1_bl:          saved.D1_bl          || '',
+    D1_reffourn:    saved.D1_reffourn    || '',
+    D1_defaut:      saved.D1_defaut      || rc.description || '',
+    D2_probleme:    saved.D2_probleme    || rc.description || '',
+    D2_produit:     saved.D2_produit     || rc.referenceProduit || '',
+    D2_client:      saved.D2_client      || (rc.societe||'') + (rc.nomReclamant?' — '+rc.nomReclamant:''),
+    D2_date:        saved.D2_date        || rc.date || '',
+    D3_contenement: saved.D3_contenement || rc.actionImmediate || '',
+    D3_effet:       saved.D3_effet       || '',
+    D3_date:        saved.D3_date        || rc.dateReponse || '',
+    D4_causes:      saved.D4_causes      || rc.cause || '',
+    D4_racine:      saved.D4_racine      || '',
+    D4_contrib:     saved.D4_contrib     || '',
+    D5_corrective:  saved.D5_corrective  || rc.actionCorrective || '',
+    D5_responsable: saved.D5_responsable || rc.responsable || '',
+    D5_echeance:    saved.D5_echeance    || rc.dateRealisation || '',
+    D56_deficit:    saved.D56_deficit    || '',
+    D56_realise:    saved.D56_realise    || '',
+    D6_validation:  saved.D6_validation  || (rc.etat==='Résolu'?'Action vérifiée — réclamation clôturée.':''),
+    D6_date:        saved.D6_date        || (rc.etat==='Résolu'?rc.dateRealisation:'')||'',
+    D7_preventive:  saved.D7_preventive  || '',
+    D7_date:        saved.D7_date        || '',
+    D8_cloture:     saved.D8_cloture     || (rc.etat==='Résolu'?"Dossier clos. Félicitations à l'équipe de traitement.":''),
+  };
+}
+
+function open8dModal(rc){
+  const d = get8dData(rc);
+  const isClosed = rc.etat === 'Résolu';
+  const statusHtml = isClosed
+    ? '<span class="d8-status closed">✓ Réclamation résolue</span>'
+    : '<span class="d8-status open">● En cours</span>';
+
+  const f = (key, label, type='textarea', extra='') => `
+    <div class="d8-field">
+      <label>${label}</label>
+      ${type === 'textarea'
+        ? `<textarea id="d8-${key}" rows="2">${esc(d[key])}</textarea>`
+        : `<input type="text" id="d8-${key}" value="${esc(d[key])}" ${extra}>`}
+    </div>`;
+
+  const section = (num, title, sub, bodyHtml) => `
+    <div class="d8-section">
+      <div class="d8-head">
+        <div class="d8-badge">D${num}</div>
+        <div><div class="d8-title">${title}</div><div class="d8-sub">${sub}</div></div>
+      </div>
+      <div class="d8-body">${bodyHtml}</div>
+    </div>`;
+
+  const modalHtml = `
+  <div class="modal-overlay" id="modal-8d-overlay">
+    <div class="modal-8d">
+      <div class="modal-8d-header">
+        <div>
+          <h2>Rapport 8D — ${esc(rc.numero)}</h2>
+          <div class="sub">${esc(rc.societe||'—')} · ${fmtDate(rc.date)} · ${esc(rc.referenceProduit||'—')}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          ${statusHtml}
+          <button class="btn btn-ghost btn-sm" id="btn-close-8d" style="border-color:rgba(255,255,255,0.3);color:#fff;">✕</button>
+        </div>
+      </div>
+      <div class="modal-8d-body">
+
+        ${section(1,'Constitution de l\'équipe','Membres désignés pour le traitement',`
+          ${f('D1_equipe','Membres de l\'équipe (noms & fonctions)')}
+          <div class="d8-row">
+            ${f('D1_bl','N° BL / Delivery note','input')}
+            ${f('D1_reffourn','Réf. Produit fournisseur / Supplier part','input')}
+          </div>
+          ${f('D1_defaut','Labels du défaut client / Customer defect')}
+        `)}
+
+        ${section(2,'Description du problème','Qui, Quoi, Quand, Où, Combien, Comment, Pourquoi',`
+          <div class="d8-row">
+            ${f('D2_client','Client réclamant','input')}
+            ${f('D2_produit','Référence produit / OF','input')}
+          </div>
+          <div class="d8-row">
+            ${f('D2_date','Date de constatation','input')}
+          </div>
+          ${f('D2_probleme','Description détaillée du problème constaté')}
+        `)}
+
+        ${section(3,'Actions de confinement','Actions immédiates pour protéger le client',`
+          ${f('D3_contenement','Action immédiate mise en place')}
+          <div class="d8-row">
+            ${f('D3_effet','% d\'effet / % effect','input')}
+            ${f('D3_date','Date de mise en place','input')}
+          </div>
+        `)}
+
+        ${section(4,'Analyse des causes','Identifier la cause racine (5 Pourquoi / Ishikawa)',`
+          ${f('D4_causes','Causes potentielles identifiées')}
+          <div class="d8-row">
+            ${f('D4_racine','Cause racine retenue')}
+            ${f('D4_contrib','% de contribution / % contribution','input')}
+          </div>
+        `)}
+
+        ${section(5,'Actions correctives permanentes (D5&D6)','Éliminer la cause racine + validation efficacité',`
+          ${f('D5_corrective','Actions correctives à mettre en place')}
+          <div class="d8-row">
+            ${f('D5_responsable','Responsable','input')}
+            ${f('D5_echeance','Date d\'échéance','input')}
+          </div>
+          <div class="d8-row">
+            ${f('D56_deficit','% déficit / % effect','input')}
+            ${f('D56_realise','% réalisé / % applied','input')}
+          </div>
+          <div class="d8-row">
+            ${f('D6_validation','Résultats de validation / preuves d\'efficacité')}
+            ${f('D6_date','Date de validation','input')}
+          </div>
+        `)}
+
+        ${section(7,'Actions préventives - surveillance','AMDEC, plan de surveillance (D7)',`
+          ${f('D7_preventive','Mesures préventives généralisées (standards, procédures, audits...)')}
+          ${f('D7_date','Date de réalisation','input')}
+        `)}
+
+        ${section(8,'Validation & Clôture','D8 — Auteur du rapport + félicitations équipe',
+          f('D8_cloture','Synthèse de clôture et validation finale'))}
+
+      </div>
+      <div class="d8-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-close-8d-bot">Fermer</button>
+        <button class="btn btn-ghost btn-sm" id="btn-save-8d" style="border-color:var(--blue-accent);color:var(--blue-accent);">💾 Enregistrer</button>
+        <button class="btn btn-primary" id="btn-print-8d">🖨️ Imprimer / PDF</button>
+      </div>
+    </div>
+  </div>`;
+
+  const overlay = document.createElement('div');
+  overlay.innerHTML = modalHtml;
+  document.body.appendChild(overlay.firstElementChild);
+
+  function closeModal(){ const m = document.getElementById('modal-8d-overlay'); if(m) m.remove(); }
+
+  document.getElementById('btn-close-8d').addEventListener('click', closeModal);
+  document.getElementById('btn-close-8d-bot').addEventListener('click', closeModal);
+  document.getElementById('modal-8d-overlay').addEventListener('click', e=>{ if(e.target.id==='modal-8d-overlay') closeModal(); });
+
+  document.getElementById('btn-save-8d').addEventListener('click', async ()=>{
+    const keys = ['D1_equipe','D1_bl','D1_reffourn','D1_defaut',
+      'D2_probleme','D2_produit','D2_client','D2_date',
+      'D3_contenement','D3_effet','D3_date',
+      'D4_causes','D4_racine','D4_contrib',
+      'D5_corrective','D5_responsable','D5_echeance','D56_deficit','D56_realise',
+      'D6_validation','D6_date','D7_preventive','D7_date','D8_cloture'];
+    rc._8d = {};
+    keys.forEach(k=>{ const el=document.getElementById('d8-'+k); if(el) rc._8d[k]=el.value; });
+    await saveComplaint(rc);
+    showToast('Rapport 8D sauvegardé');
+  });
+
+  document.getElementById('btn-print-8d').addEventListener('click', ()=>{
+    const keys = ['D1_equipe','D1_bl','D1_reffourn','D1_defaut',
+      'D2_probleme','D2_produit','D2_client','D2_date',
+      'D3_contenement','D3_effet','D3_date',
+      'D4_causes','D4_racine','D4_contrib',
+      'D5_corrective','D5_responsable','D5_echeance','D56_deficit','D56_realise',
+      'D6_validation','D6_date','D7_preventive','D7_date','D8_cloture'];
+    const vals = {};
+    keys.forEach(k=>{ const el=document.getElementById('d8-'+k); vals[k]=el?el.value:d[k]; });
+    print8d(rc, vals);
+  });
+}
+
+function print8d(rc, v){
+  const today = new Date().toLocaleDateString('fr-FR');
+
+  const html = `
+  <div class="print-8d">
+    <style>
+      .print-8d *{box-sizing:border-box;font-family:Arial,sans-serif;}
+      .print-8d{padding:14mm 12mm;color:#111;font-size:8pt;}
+
+      /* En-tête */
+      .p8d-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+      .p8d-top .left h1{font-size:14pt;font-weight:900;color:#C1121F;margin:0 0 2px;}
+      .p8d-top .left p{font-size:7pt;color:#555;margin:0;}
+      .p8d-top .right{text-align:right;font-size:7.5pt;color:#333;line-height:1.7;}
+      .p8d-top .right b{color:#C1121F;}
+
+      /* Tableau principal */
+      .p8d-table{width:100%;border-collapse:collapse;border:1.5px solid #aaa;}
+      .p8d-table td,.p8d-table th{border:1px solid #aaa;padding:4px 6px;vertical-align:top;font-size:7.5pt;}
+
+      /* Cellule en-tête de discipline */
+      .p8d-dhead{background:#C1121F;color:#fff;font-weight:700;font-size:8pt;padding:4px 8px;}
+      .p8d-dhead span{font-size:7pt;font-weight:400;color:rgba(255,255,255,0.75);margin-left:6px;}
+
+      /* En-têtes de colonnes secondaires */
+      .p8d-col-head{background:#F5D5D6;font-weight:700;font-size:7pt;text-align:center;color:#6B0000;}
+
+      /* Zones de contenu */
+      .p8d-content{min-height:28px;white-space:pre-wrap;font-size:8pt;color:#111;}
+      .p8d-content-sm{min-height:20px;font-size:7.5pt;color:#111;text-align:center;}
+
+      /* Ligne info produit */
+      .p8d-label{font-size:6.5pt;color:#C1121F;font-weight:700;display:block;margin-bottom:2px;text-transform:uppercase;}
+
+      /* PDCA SVG */
+      .pdca-cell{text-align:center;vertical-align:middle;padding:4px;}
+
+      /* Pied de page */
+      .p8d-footer{margin-top:8px;display:flex;justify-content:space-between;font-size:6.5pt;color:#888;border-top:1px solid #ccc;padding-top:4px;}
+    </style>
+
+    <div class="p8d-top">
+      <div class="left">
+        <h1>RAPPORT 8D</h1>
+        <p>8D Report — Résolution de problème / Problem solving report</p>
+        <p style="margin-top:3px;color:#C1121F;font-weight:700;">ITEM TUNISIA — ITEM Quality System</p>
+      </div>
+      <div class="right">
+        <div><b>N° Réclamation :</b> ${esc(rc.numero)}</div>
+        <div><b>Client :</b> ${esc(rc.societe||'—')}</div>
+        <div><b>Date réclamation :</b> ${fmtDate(rc.date)}</div>
+        <div><b>État :</b> ${esc(rc.etat||'—')}</div>
+        <div><b>Édité le :</b> ${today}</div>
+      </div>
+    </div>
+
+    <table class="p8d-table">
+
+      <!-- D1 — RÉFÉRENCE & ÉQUIPE -->
+      <tr>
+        <td colspan="6" class="p8d-dhead">1- Référence rapport / Report reference</td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <span class="p8d-label">Équipe / Team</span>
+          <div class="p8d-content">${esc(v.D1_equipe)||''}</div>
+        </td>
+        <td colspan="2">
+          <span class="p8d-label">Réf. Info. Client / Customer Info. Ref.</span>
+          <div class="p8d-content">${esc(rc.contact||'—')}</div>
+        </td>
+        <td>
+          <span class="p8d-label">Date de réception / Start date</span>
+          <div class="p8d-content">${fmtDate(rc.date)}</div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="p8d-label">Réf. Produit Client / Customer part</span>
+          <div class="p8d-content">${esc(rc.referenceProduit||'—')}</div>
+        </td>
+        <td>
+          <span class="p8d-label">Désignation / Part name</span>
+          <div class="p8d-content">${esc(v.D2_produit||'—')}</div>
+        </td>
+        <td>
+          <span class="p8d-label">BL / Delivery note</span>
+          <div class="p8d-content">${esc(v.D1_bl||'—')}</div>
+        </td>
+        <td colspan="3">
+          <span class="p8d-label">Réf. Produit fourn. / Supplier part</span>
+          <div class="p8d-content">${esc(v.D1_reffourn||'—')}</div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="6">
+          <span class="p8d-label">Labels du défaut client / Customer defect</span>
+          <div class="p8d-content">${esc(v.D1_defaut||rc.description||'')}</div>
+        </td>
+      </tr>
+
+      <!-- D2 — DESCRIPTION DU PROBLÈME -->
+      <tr>
+        <td colspan="6" class="p8d-dhead">2- Description du problème / Problem description</td>
+      </tr>
+      <tr>
+        <td colspan="6">
+          <div class="p8d-content" style="min-height:50px;">${esc(v.D2_probleme)||''}</div>
+        </td>
+      </tr>
+
+      <!-- D3 — ACTIONS IMMÉDIATES -->
+      <tr>
+        <td colspan="4" class="p8d-dhead">3- Actions immédiates / Immediate actions
+          <span>(confinement, protection stock, première livraison conforme, type de reprise / Process containment, stock check, first conform delivery, type of rework)</span>
+        </td>
+        <td class="p8d-col-head">% d'effet / %<br>effect</td>
+        <td class="p8d-col-head">Date de réalisation /<br>Implementation date</td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <div class="p8d-content" style="min-height:45px;">${esc(v.D3_contenement)||''}</div>
+        </td>
+        <td><div class="p8d-content-sm">${esc(v.D3_effet||'')}</div></td>
+        <td><div class="p8d-content-sm">${esc(v.D3_date)||fmtDate(rc.dateReponse)||''}</div></td>
+      </tr>
+
+      <!-- D4 — CAUSES RÉELLES -->
+      <tr>
+        <td colspan="5" class="p8d-dhead">4- Causes réelles / Rootcauses</td>
+        <td class="p8d-col-head">% de contribution /<br>% contribution</td>
+      </tr>
+      <tr>
+        <td colspan="5">
+          <div class="p8d-content" style="min-height:45px;">${esc(v.D4_causes)||''}</div>
+          <span class="p8d-label" style="margin-top:6px;">Cause racine retenue / Root cause</span>
+          <div class="p8d-content">${esc(v.D4_racine)||''}</div>
+        </td>
+        <td><div class="p8d-content-sm">${esc(v.D4_contrib||'')}</div></td>
+      </tr>
+
+      <!-- D5&6 — ACTIONS DÉFINITIVES -->
+      <tr>
+        <td colspan="2" class="p8d-dhead">5 &amp; 6- Actions définitives / Permanent corrective actions</td>
+        <td class="p8d-col-head">% déficit /<br>% effect</td>
+        <td class="p8d-col-head">Date de réalisation /<br>Implementation date</td>
+        <td class="p8d-col-head">% réalisé /<br>% applied</td>
+        <td class="pdca-cell" rowspan="2">
+          <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="#ccc" stroke-width="1.5"/>
+            <path d="M32,32 L32,2 A30,30 0 0,1 62,32 Z" fill="#C1121F"/>
+            <path d="M32,32 L62,32 A30,30 0 0,1 32,62 Z" fill="#E8920A"/>
+            <path d="M32,32 L32,62 A30,30 0 0,1 2,32 Z" fill="#1FA774"/>
+            <path d="M32,32 L2,32 A30,30 0 0,1 32,2 Z" fill="#3B6EF6"/>
+            <circle cx="32" cy="32" r="10" fill="#fff" stroke="#ccc" stroke-width="1"/>
+            <text x="32" y="13" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">P</text>
+            <text x="51" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">D</text>
+            <text x="32" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">A</text>
+            <text x="13" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">C</text>
+          </svg>
+          <div style="font-size:6pt;color:#555;margin-top:3px;">PDCA</div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <div class="p8d-content" style="min-height:55px;">${esc(v.D5_corrective)||''}</div>
+          <span class="p8d-label" style="margin-top:6px;">Responsable / Responsible</span>
+          <div class="p8d-content">${esc(v.D5_responsable)||''}</div>
+        </td>
+        <td><div class="p8d-content-sm">${esc(v.D56_deficit||'')}</div></td>
+        <td><div class="p8d-content-sm">${esc(v.D5_echeance)||fmtDate(rc.dateRealisation)||''}</div></td>
+        <td><div class="p8d-content-sm">${esc(v.D56_realise||'')}</div></td>
+      </tr>
+
+      <!-- D7 — ACTIONS PRÉVENTIVES -->
+      <tr>
+        <td colspan="5" class="p8d-dhead">7- Actions préventives - surveillance / Preventive action - supervision
+          <span>(mise à jour AMDEC, révision plan de surveillance / FMEA update, control plan review)</span>
+        </td>
+        <td class="p8d-col-head">Date de réalisation /<br>Implementation date</td>
+      </tr>
+      <tr>
+        <td colspan="5">
+          <div class="p8d-content" style="min-height:40px;">${esc(v.D7_preventive)||''}</div>
+        </td>
+        <td><div class="p8d-content-sm">${esc(v.D7_date||'')}</div></td>
+      </tr>
+
+      <!-- D8 — VALIDATION -->
+      <tr>
+        <td colspan="2" class="p8d-dhead">8- Validation</td>
+        <td colspan="2" class="p8d-col-head">Date</td>
+        <td colspan="2" class="p8d-col-head">Auteur du rapport</td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <div class="p8d-content" style="min-height:30px;">${esc(v.D8_cloture)||''}</div>
+        </td>
+        <td colspan="2">
+          <div class="p8d-content-sm">${esc(v.D6_date)||today}</div>
+        </td>
+        <td colspan="2">
+          <div class="p8d-content-sm">${esc(v.D5_responsable||rc.responsable||'—')}</div>
+        </td>
+      </tr>
+
+    </table>
+
+    <div class="p8d-footer">
+      <span>ITEM Tunisia — Formulaire 8D conforme à MQ-ER-18</span>
+      <span>Document généré le ${today} via ITEM Quality System</span>
+      <span>Réf. réclamation : ${esc(rc.numero)}</span>
+    </div>
+  </div>`;
+
+  const root = document.getElementById('print-8d-root');
+  root.innerHTML = html;
+  root.style.display = 'block';
+  window.print();
+  setTimeout(()=>{ root.style.display = 'none'; root.innerHTML = ''; }, 1000);
+}
+
+/* ---------------- ROUTER ---------------- */
+function render(){
+  if(!state.authChecked){
+    document.getElementById('app').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#444444;font-size:13.5px;">Chargement…</div>';
+    return;
+  }
+  if(!state.loggedIn){ renderLogin(); return; }
+  if(!canAccessView(state.role, state.view)){ state.view = defaultViewFor(state.role); }
+  switch(state.view){
+    case 'dashboard': renderDashboard(); break;
+    case 'nc-list': renderNcList(); break;
+    case 'nc-create': renderNcCreate(); break;
+    case 'nc-detail': renderNcDetail(); break;
+    case 'complaints': renderComplaints(); break;
+    case 'actions': renderActions(); break;
+    case 'reports': renderReports(); break;
+    default: renderDashboard();
+  }
+}
+
+/* ---------------- INIT ---------------- */
+document.getElementById('app').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#444444;font-size:13.5px;">Chargement…</div>';
+
+auth.onAuthStateChanged(async (user)=>{
+  if(user){
+    state.user = user;
+    state.role = await fetchUserRole(user.uid, user.email);
+    state.loggedIn = true;
+    state.authMode = 'login';
+    state.view = defaultViewFor(state.role);
+    startFirestoreSync();
+    await seedIfEmpty();
+  } else {
+    stopFirestoreSync();
+    state.user = null;
+    state.role = null;
+    state.loggedIn = false;
+  }
+  state.authChecked = true;
+  render();
+});
+
+</script>
+</body>
+</html>
